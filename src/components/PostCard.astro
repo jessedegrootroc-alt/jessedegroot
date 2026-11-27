@@ -1,0 +1,82 @@
+---
+import { AUTHOR, AUTHOR_AVATAR_SM, formatDate, letterUrl, readLabel, searchText, slugify, topicOf, type Letter } from "../lib/letters";
+
+interface Props {
+  letter: Letter;
+  /** featured = big card on the home page; side1/side2 = the two stacked cards next to it; list = normal card */
+  variant?: "featured" | "side1" | "side2" | "list";
+  /** Hidden until "Load more" is pressed */
+  more?: boolean;
+}
+const { letter, variant = "list", more = false } = Astro.props;
+const { title, excerpt, category, date } = letter.data;
+const url = letterUrl(letter);
+const featured = variant === "featured";
+const topic = topicOf(category);
+const classes = ["card", featured ? "card--featured" : "tile", variant === "side1" && "card--side-1", variant === "side2" && "card--side-2"]
+  .filter(Boolean)
+  .join(" ");
+const attrs = {
+  "data-slug": letter.id,
+  "data-cat": slugify(category),
+  "data-search": searchText(letter),
+  "data-tone": topic.tone,
+  ...(featured ? { "data-reveal": "" } : {}),
+  ...(more ? { "data-more": "", hidden: true } : {}),
+};
+---
+
+{
+  featured ? (
+    <article class={classes} {...attrs}>
+      <div class="card__body">
+        <div class="meta">
+          <span class="pill">New</span>
+          <span>{category}</span>
+          <span class="dot" />
+          <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
+          <span class="dot" />
+          <span class="read">{readLabel(letter)}</span>
+        </div>
+        <h3 class="card__title">
+          <a href={url}>{title}</a>
+        </h3>
+        <p class="card__text">{excerpt}</p>
+        <a class="btn" href={url} tabindex="-1" aria-hidden="true">Read letter</a>
+      </div>
+      <a class="card__cover" href={url} tabindex="-1" aria-hidden="true">
+        <img src={topic.smiley} alt="" width="224" height="224" />
+      </a>
+    </article>
+  ) : (
+    <article class={classes} {...attrs}>
+      <header class="tile__head">
+        <span class="tile__label">Letter:</span>
+        <span class="tile__cat">{category}</span>
+      </header>
+      <div class="tile__main">
+        <p class="tile__meta">{readLabel(letter)}</p>
+        <h3 class="card__title tile__title">
+          <a href={url}>{title}</a>
+        </h3>
+        <p class="tile__excerpt">{excerpt}</p>
+        <div class="tile__art" aria-hidden="true">
+          <img src={topic.smiley} alt="" width="64" height="64" />
+        </div>
+      </div>
+      <footer class="tile__foot">
+        <div class="byline">
+          <img src={AUTHOR_AVATAR_SM} alt="" width="32" height="32" />
+          <div>
+            <strong>{AUTHOR}</strong>
+            <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
+          </div>
+        </div>
+        <a class="tile__cta" href={url} tabindex="-1" aria-hidden="true">
+          Read letter
+          <svg viewBox="0 0 16 8" aria-hidden="true"><path d="M1 4h13M11 1l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </a>
+      </footer>
+    </article>
+  )
+}

@@ -1,0 +1,57 @@
+/* tokens.css — de tokens van de Webjoy-huisstijl.
+   Bron: docs/huisstijl-bron/css/01-tokens.css (uit v2.css) plus de vier regels die BLOG-STIJL.md
+   hoofdstuk 3 toevoegt (--focus, --rond-beeld, --meet, --breed). Wijkt dit af van BLOG-STIJL.md, dan wint de guide. */
+
+:root {
+  color-scheme: light;
+
+  /* --- Vlakken --- */
+  --crm:    #F3EFEA;   /* paginakleur. Nooit wit. */
+  --wit:    #FFFFFF;   /* kaarten en invoervelden */
+  --donker: #1A1A1A;   /* afsluiter, codeblok, voet, hoofdknop */
+
+  /* --- Tekst --- */
+  --inkt:       #323232;               /* tekst, koppen én links */
+  --tekst-twee: rgba(50, 50, 50, .8);  /* bijschrift, byline, metadata */
+  --zacht:      rgba(50, 50, 50, .62); /* alleen 18px+ of UI */
+
+  /* --- Accent: vorm, nooit tekst --- */
+  --oranje: #FF864A;
+  --focus:  #D36F3D;   /* oranje dat 3:1 haalt, voor elke focusstaat */
+
+  /* --- Sfeerkleuren: vlakken, chips, avatars --- */
+  --p-blauw:  #CFE0FF;
+  --p-geel:   #FFE7A3;
+  --p-mint:   #CCEEE5;
+  --p-roze:   #FFD9F7;
+  --p-zand:   #E3DCD2;
+  --p-oranje: #FFD6C3;
+
+  /* --- Verzadigd, alleen als klein vlak --- */
+  --groen: #48F08B;
+  --roze:  #FFBDF9;
+  --geel:  #FCC934;
+
+  /* --- Lijnen --- */
+  --rand: #E8DFD5;
+  --lijn: #DDD2C3;
+
+  /* --- Vorm --- */
+  --rond:       2.4rem;  /* 38.4px — grote blokken, paneel, hoofdkaart */
+  --rond-klein: 1.6rem;  /* 25.6px — kaarten in een overzicht */
+  --rond-beeld: 12px;    /* beeld, code, aandachtsblok */
+  --pil:        999rem;
+
+  /* --- Beweging --- */
+  --veer:  cubic-bezier(.22, 1, .36, 1);   /* alles wat beweegt */
+  --draai: cubic-bezier(.44, 0, .56, 1);   /* alleen omklappen */
+
+  /* --- Letter --- */
+  --tekst: "Google Sans Flex", "Google Sans", Helvetica, Arial, sans-serif;
+  --mono:  "JetBrains Mono", ui-monospace, monospace;
+  --hand:  "Caveat", cursive;
+
+  /* --- Maten --- */
+  --meet:  66ch;    /* leesbreedte van de lopende tekst */
+  --breed: 920px;   /* beeld, code en tabellen breken hierheen uit */
+}

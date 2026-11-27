@@ -1,0 +1,90 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Decap CMS settings for the Webjoy site.
+#
+# EDIT LOCALLY (no login needed):  npm start  →  open http://localhost:4321/admin/
+#   Changes are written straight into your project files.
+#
+# EDIT ONLINE: fill in `repo` below and set up GitHub login (see README.md).
+# ─────────────────────────────────────────────────────────────────────────────
+backend:
+  name: github
+  repo: YOUR-GITHUB-USERNAME/YOUR-REPO-NAME   # <- change this when you put the site on GitHub
+  branch: main
+  # If you host on Netlify, uncomment these two lines (and enable the GitHub OAuth provider in Netlify):
+  # base_url: https://api.netlify.com
+  # auth_endpoint: auth
+
+local_backend: true        # makes /admin/ work on your own computer with `npm start`
+
+media_folder: public/uploads   # where uploaded images are stored
+public_folder: /uploads        # how they are linked on the site
+
+collections:
+  # ───────────────────────────── Letters (blog) ─────────────────────────────
+  - name: letters
+    label: Letters
+    label_singular: Letter
+    folder: src/content/letters
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    summary: "{{title}} · {{category}} · {{date}}"
+    sortable_fields: [date, title, category]
+    view_filters:
+      - { label: Drafts, field: draft, pattern: true }
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+      - label: Category
+        name: category
+        widget: select
+        options: ["Design thinking", "Business", "Mindset", "Craft", "Lifestyle"]
+        hint: "To add a new category, add it to this list in public/admin/config.yml"
+      - { label: Short description, name: excerpt, widget: text, hint: "Shown on the cards and in search results (1–2 sentences)" }
+      - label: Key takeaways
+        name: takeaways
+        widget: list
+        required: false
+        hint: "3 short points for the 'In this letter' box at the top"
+        summary: "{{fields.takeaway}}"
+        field: { label: Takeaway, name: takeaway, widget: string }
+      - { label: Read time (minutes), name: readMinutes, widget: number, required: false, value_type: int, min: 1, hint: "Leave empty to calculate it from the text" }
+      - { label: Image (16:9), name: image, widget: image, required: false, hint: "Optional. Shown above the letter and on its card. Add alt text for photos in the text itself." }
+      - { label: Draft, name: draft, widget: boolean, default: false, hint: "Drafts are not published" }
+      - label: Text
+        name: body
+        widget: markdown
+        hint: "Use 'Heading 2' for sections. They automatically appear in 'On this page'."
+
+  # ───────────────────────── Courses & products ─────────────────────────
+  - name: shop
+    label: Courses & products
+    files:
+      - label: Products
+        name: products
+        file: src/data/products.json
+        fields:
+          - label: Products
+            name: items
+            widget: list
+            summary: "{{fields.title}}"
+            hint: "The first product is the big featured one on the home page."
+            fields:
+              - { label: ID (used in links, no spaces), name: id, widget: string }
+              - { label: Category label, name: category, widget: string }
+              - { label: Badge (e.g. Enroll now), name: tag, widget: string, required: false }
+              - { label: Small extra label (e.g. Self-paced), name: meta, widget: string, required: false }
+              - { label: Title, name: title, widget: string }
+              - { label: Description, name: text, widget: text }
+              - label: Bullet points
+                name: bullets
+                widget: list
+                required: false
+                summary: "{{fields.bullet}}"
+                field: { label: Bullet, name: bullet, widget: string }
+              - { label: Button text, name: cta, widget: string }
+              - { label: Button link, name: href, widget: string, hint: "e.g. /courses/ or https://checkout.example.com" }
+              - { label: Colour and smiley, name: cover, widget: select, options: ["featured-diamond", "bag", "diamond", "oval"], hint: "Picks the pastel and the smiley on the card" }
+              - { label: Button type, name: action, widget: select, options: ["link", "form"], default: "link", hint: "'form' shows an email box instead of a button" }
+              - { label: Success message (form only), name: formSuccess, widget: string, required: false }

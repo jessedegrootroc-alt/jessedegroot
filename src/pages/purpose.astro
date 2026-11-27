@@ -1,0 +1,35 @@
+---
+import Layout from "../layouts/Layout.astro";
+import SubscribeForm from "../components/SubscribeForm.astro";
+---
+
+<Layout title="Purpose & Profit — Free PDF — Webjoy" description="Download Purpose & Profit for free: transform your relationship with money and discover your life’s work." active="resources">
+  <section class="page-hero page-hero--split">
+    <div class="container">
+      <div id="download">
+        <span class="pill pill--dark">Free PDF</span>
+        <h1>Purpose &amp; Profit.</h1>
+        <p class="page-hero__lead">Transform your relationship with money and discover your life’s work. Enter your email and we’ll send you the PDF.</p>
+        <SubscribeForm id="email-hero" source="purpose" button="Get the free PDF" success="Check your inbox. The PDF is on its way!" />
+        <p class="fineprint">Prefer paper? <a href="#">Get the paperback</a>. You’ll also get 2 free letters a week.</p>
+      </div>
+      <div class="media-card" data-tone="geel"><img src="/assets/smileys-v2/smiley-v-3.svg" alt="" aria-hidden="true"></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <header class="section__head" data-reveal>
+        <p class="section__eyebrow">What’s inside</p>
+        <h2 class="section__title">Three ideas that change how you work</h2>
+      </header>
+      <div class="grid-3"><div class="fcard" data-reveal><div class="icon-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg></div><h3>Find your work</h3><p>A simple framework to uncover the work that feels meaningful and pays well.</p></div><div class="fcard" data-reveal><div class="icon-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z"/></svg></div><h3>Rewire your money story</h3><p>Transform your relationship with money so you can make bold, clear decisions.</p></div><div class="fcard" data-reveal><div class="icon-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg></div><h3>Take the first step</h3><p>Practical exercises you can finish in a weekend to start building momentum.</p></div></div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="container">
+      <h2>Want to go deeper?</h2>
+      <p>The Design Mastery Course turns these ideas into a skill and a business.</p>
+      <a class="btn btn--white" href="/courses/">Explore the course</a>
+    </div>
+  </section>
+</Layout>

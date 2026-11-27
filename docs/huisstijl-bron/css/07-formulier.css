@@ -1,0 +1,98 @@
+/* 07-formulier.css — letterlijk uit huisstijl.css geknipt.
+   huisstijl.css is het complete, werkende bestand; dit is
+   alleen om snel iets op te zoeken. De media queries staan
+   onderaan huisstijl.css en zitten NIET in dit bestand. */
+
+/* ---------- 9. Contact: gecentreerde invulzin ---------- */
+/* overflow verbergt wat er buiten de sectie valt als je een smiley weggooit. */
+.v2-contact { text-align: center; position: relative; overflow: hidden; }
+/* De smileys liggen erachter. Een vervaagd vlak onder de tekst houdt hem
+   leesbaar zonder de smileys weg te poetsen: je ziet ze er doorheen. */
+.v2-contact > .v2-container { position: relative; z-index: 1; }
+.v2-contact > .v2-container::before {
+  content: ""; position: absolute; inset: -60px -40px -30px; z-index: -1; pointer-events: none;
+  backdrop-filter: blur(14px) saturate(1.1);
+  -webkit-backdrop-filter: blur(14px) saturate(1.1);
+  background: rgba(243, 239, 234, .45);
+  -webkit-mask-image: radial-gradient(72% 62% at 50% 46%, #000 0 62%, transparent 100%);
+  mask-image: radial-gradient(72% 62% at 50% 46%, #000 0 62%, transparent 100%);
+}
+/* Op een smal scherm is er minder ruimte, dus daar overlapt de stapel minder. */
+/* De stapel schuift onder de tekst door en ligt erachter; de voettekst sluit
+   er direct op aan, zodat de smileys op het zwarte vlak lijken te liggen. */
+.v2-speelruimte { position: relative; height: clamp(200px, 24vw, 380px); margin-top: -190px; z-index: 0; }
+.v2-speelveld { position: absolute; left: 0; right: 0; bottom: 0; touch-action: pan-y; }
+.v2-speelveld .smiley-fysica-item {
+  position: absolute; top: 0; left: 0; visibility: hidden;
+  user-select: none; -webkit-user-drag: none; will-change: transform;
+}
+.v2-speelveld:not(.is-statisch) .smiley-fysica-item { cursor: grab; }
+.v2-speelveld:not(.is-statisch) .smiley-fysica-item:active { cursor: grabbing; }
+/* Vangnet: zonder matter.js of bij 'reduce' gewoon een rij smileys. */
+.v2-speelveld.is-statisch {
+  position: static; display: flex; align-items: flex-end; justify-content: center;
+  gap: clamp(6px, 1.6vw, 24px); height: auto; overflow: visible;
+}
+.v2-speelveld.is-statisch .smiley-fysica-item {
+  position: static; visibility: visible; width: clamp(56px, 10vw, 120px); height: auto;
+}
+@media (max-width: 620px) { .v2-speelruimte { margin-top: -120px; } }
+.v2-contact .v2-oog { margin-bottom: 48px; }
+.v2-contact .v2-xl { margin-bottom: 48px; }
+/* Maten van het voorbeeld: 760 breed, tekst 20/24, regels als flexrij met
+   gaten van 6 en 16, en marges van 11, 19 en 16 onder de drie regels. */
+.v2-madlib {
+  max-width: 760px; margin: 0 auto; text-align: center;
+  font-size: 20px; line-height: 1.2; letter-spacing: -.02em;
+}
+.v2-madlib > p, .v2-groep {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline;
+  gap: 6px 16px; margin: 0 0 16px;
+}
+.v2-madlib > .v2-regelpaar { margin-bottom: 11px; }
+.v2-madlib > .v2-groep     { margin-bottom: 19px; }
+/* Label en veld zijn in het voorbeeld zelf de flexitems, niet het paar. */
+.v2-paar { display: contents; }
+/* Een groep in plaats van fieldset/legend: een legend laat zich niet
+   betrouwbaar in een gecentreerde regel meenemen. */
+.v2-groep { display: block; }
+.v2-madlib label { color: var(--inkt); }
+.v2-madlib input[type="text"], .v2-madlib input[type="email"] {
+  font-family: var(--mono); font-size: 16px; line-height: 1.2;
+  color: var(--inkt); background: transparent;
+  border: 0; border-bottom: 1px solid var(--rand); padding: 2px 8px 8px 20px; width: 211px; min-width: 0;
+}
+.v2-madlib input::placeholder { color: rgba(50, 50, 50, .32); }
+.v2-madlib input:focus { outline: 0; border-bottom-color: var(--oranje); }
+.v2-madlib input.breed { width: 333px; }
+.v2-keuzes { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 6px; vertical-align: middle; }
+.v2-keuze {
+  font: inherit; font-size: 16px; line-height: .96; padding: 7px 14px; border-radius: 999rem;
+  border: 1px solid var(--rand); background: rgba(255, 255, 255, .7); color: var(--inkt); cursor: pointer;
+  transition: background .4s var(--veer), color .4s var(--veer), border-color .4s var(--veer);
+}
+.v2-keuze[aria-pressed="true"] { background: var(--donker); border-color: var(--donker); color: #fff; }
+.v2-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+/* Onder 900px houdt het voorbeeld dezelfde regels, maar ruimer: gaten van
+   8 en 16, marges 18/16/16, het veld zonder de inspringing van 20px links,
+   en de knop op 16 onder de laatste regel. */
+@media (max-width: 899px) {
+  .v2-madlib { max-width: none; }
+  .v2-madlib > p, .v2-madlib > .v2-groep { gap: 8px 16px; margin-bottom: 16px; }
+  .v2-madlib > .v2-regelpaar { margin-bottom: 18px; }
+  .v2-madlib input[type="text"], .v2-madlib input[type="email"] { padding: 2px 8px 8px; }
+  .v2-madlib input.breed { width: 177px; }
+  .v2-keuzes { gap: 6px; }
+}
+
+.v2-verstuur { display: flex; justify-content: center; margin-top: 29px; }
+@media (max-width: 899px) { .v2-verstuur { margin-top: 16px; } }
+.v2-melding { margin-top: 22px; font-size: 16px; line-height: 1.5; }
+.v2-terugval { margin-top: 16px; font-size: 16px; color: var(--inkt); }
+/* Het adres is de enige link in deze regel, dus die krijgt een streep eronder
+   zodat je ziet dat je erop kunt klikken. */
+.v2-terugval a {
+  color: var(--inkt);
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px;
+}
+.v2-terugval a:hover { text-decoration-thickness: 2px; }

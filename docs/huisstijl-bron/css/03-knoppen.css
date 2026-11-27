@@ -1,0 +1,50 @@
+/* 03-knoppen.css — letterlijk uit huisstijl.css geknipt.
+   huisstijl.css is het complete, werkende bestand; dit is
+   alleen om snel iets op te zoeken. De media queries staan
+   onderaan huisstijl.css en zitten NIET in dit bestand. */
+
+/* ---------- Knoppen ---------- */
+/* De actieknop van de bestaande site: zwarte pil, witte tekst, volledig rond,
+   gewicht 500, geen rand en geen schaduw. De smiley zit in een rond vlakje in
+   een van de pastels, zodat het merkteken meekomt zonder de pil te breken. */
+.v2-btn {
+  display: inline-flex; align-items: center; gap: 16px;
+  padding: 6px 26px 6px 6px; border-radius: 999rem;
+  background: var(--donker); border: 0; color: #fff;
+  font: inherit; font-size: clamp(18px, 2.1vw, 24px); font-weight: 500;
+  line-height: .96; letter-spacing: -.04em; text-decoration: none; cursor: pointer; white-space: nowrap;
+  transition: background .3s;
+}
+.v2-btn:hover { background: #000; }
+.v2-btn__ic {
+  display: grid; place-items: center; width: 60px; height: 60px; flex: none;
+  border-radius: 50%; background: var(--p-blauw); color: var(--inkt);
+  transition: background .3s;
+}
+.v2-btn__ic svg { transition: transform .6s var(--veer); }
+.v2-btn:hover .v2-btn__ic svg { transform: rotate(90deg); }
+.v2-btn__ic--smiley { width: 60px; height: 60px; padding: 0; background: transparent; }
+.v2-btn__ic--smiley img { width: 100%; height: 100%; transition: transform .6s var(--veer); }
+/* Zachtjes naar binnen kantelen in plaats van naar buiten wegdraaien. */
+.v2-btn:hover .v2-btn__ic--smiley img { transform: rotate(-11deg); }
+@media (max-width: 620px) { .v2-btn__ic, .v2-btn__ic--smiley { width: 46px; height: 46px; } }
+
+.v2-btn-sm {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 16px 30px; border-radius: 999rem;
+  background: transparent; border: 1px solid var(--rand-mid, #DDD3C7); color: var(--inkt);
+  font-size: 16px; font-weight: 500; line-height: .96; letter-spacing: -.04em;
+  text-decoration: none; white-space: nowrap;
+  transition: background .25s, border-color .25s;
+}
+.v2-btn-sm svg { transition: transform .3s var(--veer); }
+.v2-btn-sm:hover { background: rgba(50, 50, 50, .05); }
+.v2-btn-sm:hover svg { transform: translateX(3px); }
+
+.v2-pijl {
+  width: 48px; height: 48px; display: grid; place-items: center; flex: none;
+  border-radius: 50%; border: 0; background: var(--donker); color: #fff; cursor: pointer;
+  transition: opacity .2s, transform .2s;
+}
+.v2-pijl:disabled { opacity: .3; cursor: default; }
+.v2-pijl:not(:disabled):hover { transform: scale(1.06); }

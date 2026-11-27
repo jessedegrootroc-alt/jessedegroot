@@ -1,0 +1,97 @@
+{
+  "items": [
+    {
+      "id": "course",
+      "category": "Flagship course",
+      "tag": "Enroll now",
+      "meta": "Self-paced",
+      "title": "The Design Mastery Course",
+      "text": "Learn design as a way to discover your life’s work, secure your future, and enjoy a creative lifestyle. Go from beginner to a paid, portfolio-ready designer.",
+      "bullets": [
+        "Six modules from fundamentals to the business of design",
+        "Portfolio projects that get you hired",
+        "Lifetime access and updates"
+      ],
+      "cta": "Join the course",
+      "href": "/courses/",
+      "cover": "featured-diamond",
+      "action": "link"
+    },
+    {
+      "id": "playbook",
+      "category": "Pre-order now",
+      "title": "The Design Playbook — Keepsake Edition",
+      "text": "Only 2,000 copies available. Find meaning, reinvent yourself, and create your ideal future through design.",
+      "bullets": [
+        "Limited run of 2,000 numbered copies",
+        "A hardcover edition made to keep",
+        "Exercises to find your direction"
+      ],
+      "cta": "Pre-order now",
+      "href": "#",
+      "cover": "bag",
+      "action": "link"
+    },
+    {
+      "id": "future-proof",
+      "category": "Premium guides",
+      "title": "Future Proof — Premium design guides",
+      "text": "My personal design, branding, and AI systems I use as a designer and founder, updated 2–4× a month.",
+      "bullets": [
+        "New in-depth guide every few weeks",
+        "Branding, content and AI workflows",
+        "Templates you can copy and use"
+      ],
+      "cta": "Join Future Proof",
+      "href": "#",
+      "cover": "diamond",
+      "action": "link"
+    },
+    {
+      "id": "studio",
+      "category": "Tool",
+      "title": "Studio — AI canvas & drive",
+      "text": "Capture anything. Remember everything. Create with spatial AI. A better drive for creatives.",
+      "bullets": [
+        "Collect references, assets and ideas in one canvas",
+        "Search everything with AI",
+        "Share boards with clients"
+      ],
+      "cta": "Try Studio",
+      "href": "#",
+      "cover": "oval",
+      "action": "link"
+    },
+    {
+      "id": "purpose",
+      "category": "Free PDF",
+      "title": "Purpose & Profit",
+      "text": "Transform your relationship with money and discover your life’s work. Download the PDF for free or get the paperback.",
+      "bullets": [
+        "Find work that is meaningful and profitable",
+        "A simple framework to get started",
+        "Free PDF, paperback available"
+      ],
+      "cta": "Get the book",
+      "href": "/purpose/",
+      "cover": "bag",
+      "action": "link"
+    },
+    {
+      "id": "starter-kit",
+      "category": "Free download",
+      "title": "The Design Starter Kit",
+      "text": "Templates, checklists and a 14-day plan to ship your first real design project, with zero fluff.",
+      "bullets": [
+        "Project brief and critique templates",
+        "A 14-day action plan",
+        "Delivered straight to your inbox"
+      ],
+      "cta": "Send me the kit",
+      "href": "/resources/#starter-kit",
+      "cover": "diamond",
+      "action": "form",
+      "formSuccess": "Done! The Design Starter Kit is on its way to your inbox."
+    }
+  ]
+}

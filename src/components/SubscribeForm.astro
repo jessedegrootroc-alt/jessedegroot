@@ -1,0 +1,19 @@
+---
+interface Props {
+  id: string;
+  button?: string;
+  success?: string;
+  /** Where this form sits, e.g. "hero", "footer", "popup", "inline", "box", "starter-kit". Saved with the subscriber. */
+  source?: string;
+}
+const { id, button = "Subscribe for free", success, source = id.replace(/^email-/, "") } = Astro.props;
+---
+
+<form class="subscribe" novalidate data-success={success} data-source={source}>
+  <label class="sr-only" for={id}>Your email address</label>
+  <input id={id} type="email" name="email" placeholder="Your email address" autocomplete="email" required />
+  <!-- Spam trap: people never see or fill this field; bots do. -->
+  <div class="sr-only" aria-hidden="true"><label>Leave this empty<input type="text" name="hp" tabindex="-1" autocomplete="off" /></label></div>
+  <button class="btn" type="submit">{button}</button>
+</form>
+<p class="form-msg is-note" role="status" aria-live="polite">No spam. Unsubscribe anytime. Read our <a href="/privacy/">privacy policy</a>.</p>

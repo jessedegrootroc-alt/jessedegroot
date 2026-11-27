@@ -1,0 +1,121 @@
+/* 08-kop-en-voet.css — letterlijk uit huisstijl.css geknipt.
+   huisstijl.css is het complete, werkende bestand; dit is
+   alleen om snel iets op te zoeken. De media queries staan
+   onderaan huisstijl.css en zitten NIET in dit bestand. */
+
+/* ---------- Kop ---------- */
+.v2-kop { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 23px 40px 20px; transition: padding .5s var(--veer); }
+.v2-kop.is-gekrompen { padding-top: 12px; }
+@media (max-width: 620px) { .v2-kop { padding: 10px 14px; } }
+.v2-kop-vak {
+  max-width: 1360px; margin: 0 auto;
+  display: flex; align-items: center; gap: 16px;
+  padding: 8px 0; border-radius: var(--rond-klein);
+  background: transparent; border: 1px solid transparent;
+  transition: max-width .6s var(--veer), padding .6s var(--veer), background .4s, border-color .4s;
+}
+.v2-kop.is-gekrompen .v2-kop-vak {
+  max-width: 800px; padding: 8px 10px;
+  background: rgba(255, 255, 255, .94); border-color: var(--rand);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .04);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+}
+.v2-merk { display: inline-flex; align-items: center; text-decoration: none; }
+.v2-merk img { height: 36px; width: auto; }
+@media (max-width: 620px) { .v2-merk img { height: 26px; } }
+/* Links staan rechts in de balk, naast de knop, net als in het voorbeeld. */
+.v2-menu { display: none; align-items: center; gap: 32px; font-size: 20px; line-height: 1.16; letter-spacing: -.03em; }
+@media (min-width: 900px) { .v2-menu { display: flex; } }
+.v2-kop-vak > .v2-merk { margin-right: auto; }
+.v2-menu a { position: relative; font-size: inherit; color: var(--inkt); text-decoration: none; transition: color .2s; }
+/* Een smiley in plaats van een sterretje, op dezelfde maat als het teken dat
+   er stond: 11px, links van de link, dat opengroeit bij aanwijzen. */
+.v2-menu a::before {
+  content: ""; position: absolute; left: -16px; top: 50%; width: 11px; height: 11px;
+  background: url("/assets/smileys-v2/smiley-v-4.svg") center / contain no-repeat;
+  transform: translateY(-50%) scale(0); transition: transform .3s var(--veer);
+}
+.v2-menu a:hover::before { transform: translateY(-50%) scale(1); }
+/* Het voorbeeld zet zijn accentkleur vol op de knop in de kop. Bij ons is dat
+   het blauw, met witte tekst omdat ons blauw donkerder is dan hun lime. */
+/* In de kop juist rustiger: het blauw zit in een dun randje en in de tekst,
+   niet als vol vlak. Anders schreeuwt de navigatie harder dan de pagina. */
+/* Zelfde opbouw als de knop in de kop van het voorbeeld: een witte rand van
+   4px rondom een vol gekleurd vlak, met een dun lijntje eromheen. */
+.v2-kop-cta {
+  display: inline-flex; align-items: center; flex: none;
+  padding: 13px 24px; border-radius: 999rem;
+  background: var(--donker); border: 0; color: #fff;
+  font: inherit; font-size: 20px; font-weight: 500; line-height: .96; letter-spacing: -.03em;
+  text-decoration: none; white-space: nowrap;
+  transition: background .3s;
+}
+.v2-kop-cta:hover { background: #000; }
+/* Op een smal scherm staat in de balk alleen het merk en de burger, net als in
+   het voorbeeld; de actieknop zit dan in het uitgeklapte menu. */
+@media (max-width: 899px) { .v2-kop-cta { display: none; } }
+
+.v2-burger {
+  position: relative; width: 44px; height: 44px; flex: none; padding: 0;
+  border: 1px solid var(--rand); border-radius: 50%; background: var(--wit); cursor: pointer;
+  transition: background .25s, border-color .25s;
+}
+@media (min-width: 900px) { .v2-burger { display: none; } }
+.v2-burger:hover { border-color: var(--lijn); }
+/* Twee streepjes, even lang, die om hun eigen midden draaien tot een kruis. */
+.v2-burger i {
+  position: absolute; left: 50%; top: 50%; width: 18px; height: 1.6px;
+  margin: -0.8px 0 0 -9px; border-radius: 2px; background: var(--inkt);
+  transition: transform .4s var(--veer);
+}
+.v2-burger i:nth-child(1) { transform: translateY(-4px); }
+.v2-burger i:nth-child(2) { transform: translateY(4px); }
+.v2-burger[aria-expanded="true"] i:nth-child(1) { transform: rotate(45deg); }
+.v2-burger[aria-expanded="true"] i:nth-child(2) { transform: rotate(-45deg); }
+
+.v2-lade {
+  position: fixed; inset: 0; z-index: 90; background: var(--crm);
+  padding: 96px 20px 32px; display: flex; flex-direction: column;
+  opacity: 0; visibility: hidden; transform: translateY(-10px);
+  transition: opacity .4s var(--veer), transform .5s var(--veer), visibility .4s;
+}
+.v2-lade.is-open { opacity: 1; visibility: visible; transform: none; }
+@media (min-width: 900px) { .v2-lade { display: none; } }
+/* Alleen de menulinks, niet de knop: `.v2-lade a` won het anders van `.v2-btn`
+   en dan kreeg de knop de opmaak van een link mee. */
+.v2-lade a:not(.v2-btn) {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 4px; border-bottom: 1px solid var(--rand);
+  font-size: 28px; font-weight: 500; letter-spacing: -.03em; color: var(--inkt); text-decoration: none;
+}
+.v2-lade .v2-btn { align-self: flex-start; margin-top: 34px; }
+
+
+/* ---------- Voettekst ----------
+   Donker vlak met gebroken witte tekst, zoals het voorbeeld: achtergrond
+   #1A1A1A, tekst #F6F4EF, links 24px met 75px tussen de kolommen en
+   padding 40 / 40 / 60. Het woordmerk is de witte versie van het logo. */
+.v2-voet {
+  background: var(--donker); color: #F6F4EF;
+  padding: 40px 0 60px;
+}
+.v2-voet .v2-container { padding: 0 40px; }
+/* Het voorbeeld zet de kolommen rechts uit en houdt er 157px onder vrij. */
+.v2-voet__links { display: flex; justify-content: flex-end; gap: 75px; flex-wrap: wrap; margin-bottom: 157px; }
+.v2-voet__links ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.v2-voet__links a {
+  font-size: 24px; line-height: .96; letter-spacing: -.03em;
+  color: #F6F4EF; text-decoration: none; transition: color .2s;
+}
+.v2-voet__links a:hover { color: rgba(246, 244, 239, .6); }
+.v2-woordmerk { width: 100%; height: auto; margin: 0; }
+.v2-voet__onder {
+  display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 28px 0 0;
+  font-size: 14px; color: rgba(246, 244, 239, .55);
+}
+
+@media (max-width: 899px) {
+  .v2-voet { padding: 60px 0 24px; }
+  .v2-voet .v2-container { padding: 0 20px; }
+  .v2-voet__links { flex-direction: column; gap: 26px; margin-bottom: 120px; }
+}

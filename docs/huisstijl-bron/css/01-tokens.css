@@ -1,0 +1,80 @@
+/* 01-tokens.css — letterlijk uit huisstijl.css geknipt.
+   huisstijl.css is het complete, werkende bestand; dit is
+   alleen om snel iets op te zoeken. De media queries staan
+   onderaan huisstijl.css en zitten NIET in dit bestand. */
+
+/* v2.css — proefopzet homepage.
+
+   Sectie-indeling, maten en opbouw volgen het voorbeeld: container 1440 met
+   40px marge, koptrappen 72/79.2 en 60/60, panelen met 5px ronding, zes
+   dienstentegels in een raster van 3x2, reviewkaarten van 350 breed, vierkante
+   werkbeelden, een donker vol-breed blok met verspreide quotes en een
+   gecentreerde invulzin als contactformulier.
+   Kleur, lettertype en alle teksten zijn van Webjoy.                          */
+
+:root {
+  /* De tokens staan op :root en niet op .v2, omdat de kop en het uitklapmenu
+     via een portal buiten .v2 in body hangen. Daar zouden ze anders geen
+     enkele kleur of maat kennen. v2.css wordt alleen op /v2 geladen. */
+  --crm: #F3EFEA;
+  --wit: #FFFFFF;
+  --inkt: #323232;
+  --donker: #1A1A1A;
+  /* De blauwe --primary van de bestaande site wordt op deze pagina niet
+     meer als accent gebruikt; het oranje uit het logo doet dat werk. */
+  /* De kleuren en maten komen uit public/site.css van de bestaande site. */
+  --groen: #48F08B;
+  --roze: #FFBDF9;
+  --geel: #FCC934;
+  --oranje: #FF864A;
+  /* De pastels waarin de vlakken en avatars zijn uitgevoerd. */
+  --p-blauw: #CFE0FF;
+  --p-geel: #FFE7A3;
+  --p-mint: #CCEEE5;
+  --p-roze: #FFD9F7;
+  --p-zand: #E3DCD2;
+  --p-oranje: #FFD6C3;   /* de cirkel van smiley-v-4, dezelfde familie als de rest */
+  /* Ronding: kaarten 2.4rem, pillen volledig rond. Zoals --gl-radius-card. */
+  --rond: 2.4rem;
+  --rond-klein: 1.6rem;
+  --rand: #E8DFD5;
+  --lijn: #DDD2C3;   /* iets sterkere lijn dan --rand, voor kaartranden */
+  --zacht: rgba(50, 50, 50, .62);
+  --tekst-twee: rgba(50, 50, 50, .8);   /* --text-secondary van de bestaande site */
+  --veer: cubic-bezier(.22, 1, .36, 1);  /* de curve van het voorbeeld */
+  --draai: cubic-bezier(.44, 0, .56, 1); /* symmetrisch, voor het omklappen */
+  /* Dezelfde stapel als public/site.css, inclusief de terugvalopties. */
+  --tekst: "Google Sans Flex", "Google Sans", Helvetica, Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --hand: "Caveat", cursive;
+}
+
+.v2, .v2-kop, .v2-lade {
+  font-family: var(--tekst);
+  -webkit-font-smoothing: antialiased;
+}
+
+.v2 {
+  background: var(--crm);
+  color: var(--inkt);
+  overflow-x: clip;
+}
+
+.v2-kop *, .v2-kop *::before, .v2-kop *::after,
+.v2-lade *, .v2-lade *::before, .v2-lade *::after { box-sizing: border-box; }
+.v2 *, .v2 *::before, .v2 *::after { box-sizing: border-box; }
+.v2 img { max-width: 100%; display: block; }
+
+.v2-container { max-width: 1440px; margin: 0 auto; padding: 0 40px; }
+.v2-sectie { padding-top: 201px; padding-bottom: 0; }
+/* De panelen staan op het voorbeeld in een bredere bak: 10px kantlijn in
+   plaats van 40px, waardoor het vlak bijna tot de schermrand loopt. */
+.v2-container--rand { padding: 0 10px; }
+.v2-sectie--paneel { padding-top: 171px; }
+.v2-sectie--prijs { padding-top: 180px; }
+.v2-sectie--accent { padding-top: 24px; }
+.v2-sectie--team   { padding-top: 179px; padding-bottom: 38px; }
+.v2-sectie--acties { padding-top: 179px; padding-bottom: 106px; }
+/* Boven 80 zoals het voorbeeld. Onder laat het voorbeeld 168px leeg; bij mij
+   staat daar de smileystapel, die bewust tegen de zwarte voet aan ligt. */
+.v2-sectie--contact { padding-top: 80px; }

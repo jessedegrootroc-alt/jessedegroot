@@ -1,0 +1,37 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { getLetters, letterUrl } from "../../lib/letters";
+
+// Private overview (not in the sitemap, not indexed): every letter as a ready-to-send email.
+const letters = await getLetters();
+const rows = [{ name: "Welcome email", file: "welcome", hint: "Sent once, right after someone confirms their address." }, ...letters.map((l) => ({ name: l.data.title, file: l.id, hint: letterUrl(l) }))];
+---
+
+<Layout popup={false} noindex title="Emails — Webjoy" description="Ready-to-send email versions of every letter.">
+  <section class="page-hero page-hero--compact dark">
+    <div class="container"><p class="hero__eyebrow">Newsletter</p><h1>Emails</h1><p class="page-hero__lead">Every letter as a ready-to-send email. Open it to check it, or copy the HTML into your email tool.</p></div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <ul class="email-list">
+        {rows.map((r) => (
+          <li class="email-list__row">
+            <div><strong>{r.name}</strong><span>{r.hint}</span></div>
+            <div class="email-list__actions">
+              <a class="pillbtn" href={`/email/${r.file}.html`} target="_blank" rel="noopener">Open</a>
+              <button class="pillbtn" type="button" data-copy-email={`/email/${r.file}.html`}>Copy HTML</button>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <script is:inline>
+    document.querySelectorAll("[data-copy-email]").forEach((b) => b.addEventListener("click", async () => {
+      const label = b.textContent;
+      try { await navigator.clipboard.writeText(await (await fetch(b.dataset.copyEmail)).text()); b.textContent = "Copied"; }
+      catch (e) { b.textContent = "Copy failed"; }
+      setTimeout(() => { b.textContent = label; }, 2000);
+    }));
+  </script>
+</Layout>

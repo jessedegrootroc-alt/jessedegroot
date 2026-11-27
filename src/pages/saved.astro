@@ -1,0 +1,32 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PostCard from "../components/PostCard.astro";
+import { getLetters } from "../lib/letters";
+
+// The reading list. Saved letters live in this visitor's browser (no account, no email needed),
+// so the page contains every letter and script.js shows only the saved ones.
+const letters = await getLetters();
+---
+
+<Layout title="Saved letters — Webjoy" description="Your reading list: the letters you saved on this device." active="saved" noindex>
+  <section class="page-hero page-hero--compact">
+    <div class="container">
+      <p class="hero__eyebrow">Your reading list</p>
+      <h1>Saved letters</h1>
+      <p class="page-hero__lead">Letters you save with the bookmark are kept in this browser. No account needed.</p>
+    </div>
+  </section>
+
+  <section class="section section--flush" id="letters">
+    <div class="container">
+      <div class="resultbar"><p id="result-count" aria-live="polite">Showing 0 of 0 letters</p></div>
+      <div class="cards" id="letters-grid" data-preset="saved">
+        {letters.map((l) => <PostCard letter={l} variant="list" more />)}
+        <div class="cards__empty" id="letters-empty" hidden>
+          <p data-empty-text>You haven’t saved any letters yet.</p>
+          <a class="btn btn--sm btn--ghost" href="/letters/">Browse letters</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

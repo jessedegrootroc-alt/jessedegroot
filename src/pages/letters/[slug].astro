@@ -1,0 +1,178 @@
+---
+import { render } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import PostCard from "../../components/PostCard.astro";
+import SubscribeForm from "../../components/SubscribeForm.astro";
+import {
+  AUTHOR,
+  AUTHOR_AVATAR_SM,
+  formatDate,
+  getLetters,
+  letterUrl,
+  readLabel,
+  readMinutes,
+  slugify,
+  topicOf,
+} from "../../lib/letters";
+
+export async function getStaticPaths() {
+  const letters = await getLetters();
+  return letters.map((letter) => ({ params: { slug: letter.id }, props: { letter } }));
+}
+
+const { letter } = Astro.props;
+const { title, excerpt, category, date, takeaways, image } = letter.data;
+const topic = topicOf(category);
+const { Content } = await render(letter);
+
+const all = await getLetters();
+const index = all.findIndex((l) => l.id === letter.id);
+const newer = all[index - 1];
+const older = all[index + 1];
+// Same category first, then fill up with the other letters
+const others = all.filter((l) => l.id !== letter.id);
+const related = [...others.filter((l) => l.data.category === category), ...others.filter((l) => l.data.category !== category)].slice(0, 3);
+
+// Sharing: absolute address of this letter, plus its share image
+const pageUrl = new URL(letterUrl(letter), Astro.site).href;
+const imagePath = `/og/letters/${letter.id}.png`;
+const enc = encodeURIComponent;
+const shareLinks = [
+  { name: "LinkedIn", icon: "linkedin", href: `https://www.linkedin.com/sharing/share-offsite/?url=${enc(pageUrl)}` },
+  { name: "X", icon: "twitter", href: `https://twitter.com/intent/tweet?text=${enc(title)}&url=${enc(pageUrl)}` },
+  { name: "WhatsApp", icon: "whatsapp", href: `https://wa.me/?text=${enc(`${title} ${pageUrl}`)}` },
+  { name: "email", icon: "mail", href: `mailto:?subject=${enc(title)}&body=${enc(`${title}\n${pageUrl}`)}` },
+];
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: title,
+  description: excerpt,
+  image: new URL(imagePath, Astro.site).href,
+  datePublished: date.toISOString(),
+  author: { "@type": "Person", name: AUTHOR },
+  publisher: { "@type": "Organization", name: "Webjoy" },
+  mainEntityOfPage: pageUrl,
+};
+
+const bookmark = `<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.5 2h9v12L8 10.5 3.5 14z" stroke="currentColor" fill="none" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
+const link = `<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M6.5 9.5l3-3M7 4.5l.8-.8a2.5 2.5 0 013.5 3.5l-.8.8M9 11.5l-.8.8a2.5 2.5 0 01-3.5-3.5l.8-.8" stroke="currentColor" fill="none" stroke-width="1.5" stroke-linecap="round"/></svg>`;
+---
+
+<Layout
+  title={`${title} — Webjoy`}
+  description={excerpt}
+  active="letters"
+  bodyAttrs={{ "data-slug": letter.id, "data-read": readMinutes(letter) }}
+  image={imagePath}
+  ogType="article"
+  article={{ published: date, section: category }}
+>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(structuredData)} />
+  <div class="progress" slot="after-header" aria-hidden="true"><span></span></div>
+
+  <article data-article>
+    <header class="page-hero article-hero">
+      <div class="container">
+
+        <p class="crumbs">
+          <a href="/">Home</a> / <a href="/letters/">Letters</a> / <a href={`/letters/?cat=${slugify(category)}`}>{category}</a>
+        </p>
+        <h1>{title}</h1>
+        <div class="article-meta">
+          <img src={AUTHOR_AVATAR_SM} alt="" width="40" height="40" />
+          <strong>{AUTHOR}</strong><span class="dot"></span>
+          <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time><span class="dot"></span>
+          <span>{readLabel(letter)}</span>
+        </div>
+        <div class="article-actions">
+          <button class="pillbtn" type="button" data-save aria-pressed="false"><Fragment set:html={bookmark} /><span>Save for later</span></button>
+          <button class="pillbtn" type="button" data-copy><Fragment set:html={link} /><span>Copy link</span></button>
+        </div>
+      </div>
+    </header>
+
+    <div class="article-cover" data-tone={topic.tone}>
+      {image ? <img class="is-photo" src={image} alt="" width="1280" height="720" /> : <img src={topic.smiley} alt="" width="320" height="320" aria-hidden="true" />}
+    </div>
+
+    <div class="container article-layout">
+      <aside class="toc-wrap" aria-label="Table of contents">
+        <details class="toc" open>
+          <summary>On this page</summary>
+          <ol id="toc"></ol>
+          <p class="toc__left" data-time-left>{readLabel(letter)}</p>
+        </details>
+      </aside>
+
+      <div class="article-main">
+        {takeaways.length > 0 && (
+          <section class="takeaways" aria-labelledby="tk-title">
+            <h2 id="tk-title">In this letter</h2>
+            <ul class="checks">{takeaways.map((t) => <li>{t}</li>)}</ul>
+          </section>
+        )}
+
+        <div class="prose"><Content /></div>
+
+        <div class="end">
+          <h2 class="end__title">That’s the end of this letter</h2>
+          <p class="end__sub">Enjoyed it? Save it for later or share it with a designer friend.</p>
+          <div class="end__actions">
+            <button class="pillbtn pillbtn--light" type="button" data-save aria-pressed="false"><Fragment set:html={bookmark} /><span>Save for later</span></button>
+            <button class="pillbtn pillbtn--light" type="button" data-copy><Fragment set:html={link} /><span>Copy link</span></button>
+            <button class="pillbtn" type="button" data-native-share hidden><span>Share…</span></button>
+            {shareLinks.map((l) => (
+              <a class="share__icon" href={l.href} target={l.href.startsWith("http") ? "_blank" : undefined} rel={l.href.startsWith("http") ? "noopener noreferrer" : undefined} aria-label={`Share on ${l.name}`}>
+                <img src={`/assets/img/${l.icon}.svg`} alt="" width="16" height="16" />
+              </a>
+            ))}
+          </div>
+          <div class="author-box">
+            <img src={AUTHOR_AVATAR_SM} alt="" width="72" height="72" />
+            <div>
+              <h3>Written by {AUTHOR}</h3>
+              <p>Designer, teacher and writer obsessed with craft, the internet, and the future. <a href="/about/" class="link-arrow">More about me</a></p>
+            </div>
+          </div>
+          <nav class="pager" aria-label="More letters">
+            {newer
+              ? <a class="pager__item pager__item--prev" href={letterUrl(newer)}><span>← Newer letter</span><strong>{newer.data.title}</strong></a>
+              : <span class="pager__item pager__item--empty"></span>}
+            {older
+              ? <a class="pager__item pager__item--next" href={letterUrl(older)}><span>Older letter →</span><strong>{older.data.title}</strong></a>
+              : <span class="pager__item pager__item--empty"></span>}
+          </nav>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- Newsletter forms that can be placed inside a letter (Markdown can't hold a form, so script.js swaps the
+       placeholders <div data-newsletter="inline"></div> and <div data-newsletter="box"></div> for these). -->
+  <template id="newsletter-box-tpl">
+    <div class="callout">
+      <h3 data-slot="heading">Get 2 free letters a week</h3>
+      <p data-slot="text">Join 196,000+ designers reading about design, the internet and the future.</p>
+      <SubscribeForm id="email-box" />
+    </div>
+  </template>
+  <template id="newsletter-inline-tpl">
+    <div class="inline-subscribe">
+      <SubscribeForm id="email-inline" />
+    </div>
+  </template>
+
+  <section class="section section--tint section--spaced">
+    <div class="container">
+      <header class="section__head section__head--row">
+        <div>
+          <p class="section__eyebrow">Keep reading</p>
+          <h2 class="section__title">More letters for you</h2>
+        </div>
+        <a class="link-arrow" href="/letters/">All letters</a>
+      </header>
+      <div class="cards">{related.map((l) => <PostCard letter={l} variant="list" />)}</div>
+    </div>
+  </section>
+</Layout>

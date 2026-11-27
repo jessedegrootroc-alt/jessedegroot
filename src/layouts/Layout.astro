@@ -1,0 +1,166 @@
+---
+import SubscribeForm from "../components/SubscribeForm.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  /** Which nav item is highlighted */
+  active?: "letters" | "courses" | "resources" | "about" | "saved";
+  noindex?: boolean;
+  /** Extra attributes for <body>, e.g. data-slug on letter pages */
+  bodyAttrs?: Record<string, string | number>;
+  /** Show the newsletter popup after 10 seconds on the site (turned off on legal pages and 404) */
+  popup?: boolean;
+  /** Share image (path or URL). Defaults to the brand image at /og/default.png */
+  image?: string;
+  /** What the page is, for link previews */
+  ogType?: "website" | "article";
+  /** Extra Open Graph tags for articles */
+  article?: { published?: Date; section?: string };
+}
+const { title, description, active, noindex = false, bodyAttrs = {}, popup = true, image, ogType = "website", article } = Astro.props;
+
+// Link previews (WhatsApp, LinkedIn, iMessage, Slack, X …) need absolute URLs and a real PNG/JPG image.
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(image ?? "/og/default.png", Astro.site).href;
+const ogTitle = title.replace(/\s+—\s+Webjoy$/, "");
+
+const nav = [
+  ["letters", "/letters/", "Letters"],
+  ["courses", "/courses/", "Courses"],
+  ["resources", "/resources/", "Resources"],
+  ["about", "/about/", "About"],
+  ["saved", "/saved/", "Saved"],
+] as const;
+
+const socials = [
+  ["Instagram", "instagram"],
+  ["Facebook", "facebook"],
+  ["LinkedIn", "linkedin"],
+  ["Twitter", "twitter"],
+  ["TikTok", "tiktok"],
+  ["YouTube", "youtube"],
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#F3EFEA" />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+
+    <!-- Link previews: what people see when this page is shared -->
+    <meta property="og:site_name" content="Webjoy" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={ogTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogTitle} />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={ogTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    {article?.published && <meta property="article:published_time" content={article.published.toISOString()} />}
+    {article?.section && <meta property="article:section" content={article.section} />}
+    <meta property="article:author" content="Jesse de Groot" />
+
+    <link rel="alternate" type="application/rss+xml" title="Webjoy letters" href="/rss.xml" />
+    <link rel="icon" href="/assets/smileys-v2/smiley-v-4.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <slot name="head" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,300..700&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/tokens.css" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body {...bodyAttrs}>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="logo" href="/" aria-label="Webjoy home"
+          ><img src="/assets/logo/webjoy-logo.svg" alt="Webjoy" width="124" height="36" /></a
+        >
+        <nav class="nav" aria-label="Main">
+          {nav.map(([key, href, label]) => (
+            <a href={href} aria-current={active === key ? "page" : undefined}>
+              {label}
+              {key === "saved" && <span class="nav__count" data-saved-count data-hide-zero hidden>0</span>}
+            </a>
+          ))}
+        </nav>
+        <button class="search" type="button" data-open-search aria-haspopup="dialog" aria-label="Search">
+          <span class="search__label">Search</span>
+          <kbd class="kbd" data-kbd>Ctrl K</kbd>
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
+        </button>
+        <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false"><span></span></button>
+      </div>
+    </header>
+    <slot name="after-header" />
+
+    <main id="main"><slot /></main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer__grid">
+          <div class="footer__brand">
+            <img src="/assets/logo/webjoy-logo-wit.svg" alt="Webjoy" width="320" height="93" />
+            <p class="footer__tag">Design more. Learn more. Grow more.</p>
+            <p class="footer__text">
+              I dive deep into design, lifestyle design, and one-person businesses to give you a unique, digestible way of
+              improving your life.
+            </p>
+            <div class="footer__socials">
+              {socials.map(([name, file]) => (
+                <a href="#" aria-label={name}><img src={`/assets/img/${file}.svg`} alt="" width="16" height="16" /></a>
+              ))}
+            </div>
+          </div>
+          <div class="footer__cta">
+            <h2>It’s easy to learn design.</h2>
+            <p>
+              Gain a new perspective on design &amp; business. Join 120,000+ changing their life with theory and practice about
+              the mind, the internet, and the future.
+            </p>
+            <SubscribeForm id="email-footer" />
+          </div>
+        </div>
+        <div class="footer__legal">
+          <span>© {new Date().getFullYear()} Webjoy. All Rights Reserved.</span>
+          <nav aria-label="Legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
+        </div>
+      </div>
+    </footer>
+
+    {popup && (
+      <dialog class="popup" id="newsletter-popup" aria-labelledby="popup-title">
+        <button class="popup__close" type="button" aria-label="Close" data-popup-close>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" /></svg>
+        </button>
+        <img class="popup__avatar" src="/assets/avatars/avatar-02-sm.jpg" alt="" width="64" height="64" />
+        <h2 id="popup-title">Get 2 free letters a week</h2>
+        <p class="popup__sub">Join 196,000+&nbsp;designers reading about design, the internet and the future.</p>
+        <SubscribeForm id="email-popup" />
+        <button class="linkbtn popup__skip" type="button" data-popup-close>Maybe later</button>
+      </dialog>
+    )}
+
+    <script is:inline src="/search-index.js"></script>
+    <script is:inline src="/script.js"></script>
+  </body>
+</html>

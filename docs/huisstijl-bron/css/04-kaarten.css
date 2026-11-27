@@ -1,0 +1,212 @@
+/* 04-kaarten.css — letterlijk uit huisstijl.css geknipt.
+   huisstijl.css is het complete, werkende bestand; dit is
+   alleen om snel iets op te zoeken. De media queries staan
+   onderaan huisstijl.css en zitten NIET in dit bestand. */
+
+/* ---------- 1. Over + dienstenraster ---------- */
+.v2-over { display: grid; gap: 48px; }
+@media (min-width: 900px) { .v2-over { grid-template-columns: minmax(0, 821px) minmax(0, 499px); gap: 48px; } }
+/* Op tablet houdt het voorbeeld twee gelijke kolommen aan; pas op een telefoon
+   stapelt het, met de cijfers ónder de tekst. */
+@media (min-width: 700px) and (max-width: 899px) {
+  .v2-over { grid-template-columns: 1fr 1fr; gap: 48px; }
+}
+@media (max-width: 699px) { .v2-stats { order: 1; padding-top: 0; } }
+.v2-over__links .v2-btn { margin-top: 40px; }
+/* Maten één op één van het voorbeeld: cijfer 48px zonder vet, bijschrift 20px,
+   een scheidingslijn tússen de items en het pijltje 18px lager uitgelijnd. */
+.v2-stats { list-style: none; margin: 0; padding-top: 48px; display: flex; flex-direction: column; }
+.v2-stats li { display: flex; gap: 24px; align-items: flex-start; padding: 28px 0 36px; }
+.v2-stats li + li { border-top: 1px solid var(--rand); }
+.v2-stats__pijl { width: 22px; height: 16px; flex: none; margin-top: 18px; fill: var(--inkt); }
+.v2-stats strong { display: block; font-weight: 400; font-size: 48px; letter-spacing: -.02em; line-height: 1.2; color: var(--donker); margin-bottom: 4px; }
+.v2-stats li > div > span { font-size: 20px; line-height: .96; letter-spacing: -.03em; color: var(--inkt); }
+@media (max-width: 899px) {
+  .v2-stats { padding-top: 0; }
+  .v2-stats li { gap: 38px; }
+  .v2-stats strong { font-size: 40px; }
+}
+
+/* Zes tegels in een raster van 3 bij 2, net als in het voorbeeld.
+
+   De ruimte erboven hangt aan de wikkel en niet aan het raster zelf: een marge
+   op het raster wordt gemeten vanaf de onderkant van het hele overblok, en die
+   wordt bepaald door de langste van de twee kolommen. Sinds daar tellers staan
+   is dat de rechterkolom, en dan klopt de afstand boven de kaarten niet meer
+   met de rest van de pagina. Maten van het voorbeeld: 198 / 177 / 120. */
+.v2-dienstenwrap { padding-top: 198px; }
+@media (max-width: 1199px) { .v2-dienstenwrap { padding-top: 177px; } }
+@media (max-width: 899px) { .v2-dienstenwrap { padding-top: 120px; } }
+
+.v2-diensten {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: 10px; grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 1000px) { .v2-diensten { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Op een telefoon wordt het raster een veegbare rij met ronde pijlknoppen,
+   zoals in het voorbeeld: kaarten van 300 breed die inklikken, de schuifbalk
+   verborgen, en twee knoppen van 29px over de kaarten heen. */
+@media (max-width: 640px) {
+  .v2-diensten {
+    display: flex; grid-template-columns: none; margin-top: 0;
+    overflow-x: auto; overflow-y: hidden;
+    scroll-snap-type: x mandatory; scroll-padding-inline: 20px;
+    padding-inline: 20px; margin-inline: -20px; scrollbar-width: none;
+    /* Tijdens het omklappen komt de voorste rand van de kaart dichterbij en
+       wordt hij hoger dan 215px. Zonder deze lucht knipt overflow-y hem boven
+       en onder af; de negatieve marge houdt de opmaak verder gelijk. */
+    padding-block: 24px; margin-block: -24px;
+  }
+  .v2-diensten::-webkit-scrollbar { display: none; }
+  .v2-svc { flex: 0 0 300px; scroll-snap-align: start; }
+}
+
+.v2-svc-pijl { display: none; }
+@media (max-width: 640px) {
+  .v2-dienstenwrap { position: relative; }
+  .v2-svc-pijl {
+    display: grid; place-items: center; position: absolute; top: calc(50% - 14px);
+    width: 29px; height: 29px; border-radius: 50%; border: 0; padding: 0;
+    background: rgba(0, 0, 0, .2); cursor: pointer; z-index: 2;
+  }
+  .v2-svc-pijl[hidden] { display: none; }
+  .v2-svc-pijl svg { width: 16px; height: 16px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .v2-svc-pijl--terug { left: 12px; }
+  .v2-svc-pijl--verder { right: 12px; }
+}
+/* Beide vlakken draaien een halve slag om de Y-as, 0,6s met een symmetrische
+   curve: even traag op gang als af. Geen tussenlaag, net als in het voorbeeld. */
+.v2-svc {
+  position: relative; height: 215px; perspective: 1200px; cursor: pointer; border-radius: var(--rond);
+  --vlak-bg: var(--wit); --vlak-vg: var(--inkt); --vlak-lijn: var(--rand);
+}
+/* Elke tegel heeft een eigen pastel uit de huisstijl. Omdat de kleur aan de
+   tegel hangt en niet aan de plek in het raster, blijft de verdeling kloppen
+   bij drie, twee of één kolom. */
+.v2-svc:nth-child(1) { --vlak-bg: var(--p-blauw); --vlak-lijn: var(--p-blauw); }
+.v2-svc:nth-child(2) { --vlak-bg: var(--wit); --vlak-lijn: var(--rand); }
+.v2-svc:nth-child(3) { --vlak-bg: var(--p-oranje); --vlak-lijn: var(--p-oranje); }
+.v2-svc:nth-child(4) { --vlak-bg: var(--p-geel); --vlak-lijn: var(--p-geel); }
+.v2-svc:nth-child(5) { --vlak-bg: var(--p-mint); --vlak-lijn: var(--p-mint); }
+.v2-svc:nth-child(6) { --vlak-bg: var(--p-roze); --vlak-lijn: var(--p-roze); }
+
+.v2-svc__kant {
+  position: absolute; inset: 0; border-radius: var(--rond); padding: 28px;
+  display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start;
+  background: var(--vlak-bg); color: var(--vlak-vg); border: 1px solid var(--vlak-lijn);
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  transition: transform .6s var(--draai);
+}
+.v2-svc__kant--achter { transform: rotateY(180deg); }
+.v2-svc:hover .v2-svc__kant--voor, .v2-svc:focus-within .v2-svc__kant--voor { transform: rotateY(180deg); }
+.v2-svc:hover .v2-svc__kant--achter, .v2-svc:focus-within .v2-svc__kant--achter { transform: rotateY(0deg); }
+.v2-svc h3 { font-size: clamp(22px, 2.6vw, 32px); font-weight: 500; letter-spacing: -.03em; line-height: 1; margin: 0; }
+.v2-svc p { font-size: clamp(15px, 1.4vw, 20px); line-height: 1.2; letter-spacing: -.02em; margin: 0; }
+
+/* De stippentekening linksboven op elke tegel; 40px hoog, net als het
+   voorbeeld. De kleur volgt de tekstkleur van de tegel. */
+.v2-stip { width: 40px; height: 40px; flex: none; fill: currentColor; }
+.v2-stip circle.om { fill: var(--vlak-bg); }
+
+
+/* ---------- 2. Reviewcarrousel ---------- */
+.v2-werk__kop { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; margin-bottom: 36px; }
+.v2-werk__kop > div:first-child { max-width: 720px; }
+/* Deze sectie heeft bij het voorbeeld een eigen aanloop: 179 in plaats van de
+   201 van de andere secties, en 119 op een telefoon. */
+#reviews { padding-top: 179px; }
+
+.v2-werk__kop .v2-lead { margin-top: 18px; }
+.v2-navpijlen { display: flex; gap: 8px; flex: none; }
+.v2-reviews { display: flex; align-items: flex-start; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; padding: 80px 0 8px; }
+.v2-reviews::-webkit-scrollbar { display: none; }
+/* De hele kaart is één wit vlak met een rand. Eerder had alleen het onderste
+   deel wit en het bovenste de paginakleur, en dan lijkt de kaart halverwege te
+   beginnen: de pil en het klantlogo zweven dan los op de achtergrond. */
+.v2-review { flex: none; width: 360px; max-width: 84vw; scroll-snap-align: start; background: var(--wit); border: 1px solid var(--rand); border-radius: var(--rond); overflow: hidden; }
+.v2-review__top { height: 224px; padding: 24px 24px 32px; display: flex; flex-direction: column; justify-content: space-between; border-bottom: 1px solid var(--lijn); }
+.v2-status { align-self: flex-start; padding: 8px 14px; border-radius: 999rem; background: var(--crm); border: 1px solid var(--rand); color: var(--inkt); font-size: 14px; line-height: 1; }
+/* Met één klasse wint `.v2 img { max-width: 100% }` het; vandaar de .v2 ervoor. */
+.v2 .v2-review__logo { height: 40px; width: auto; max-width: 52%; object-fit: contain; object-position: left bottom; }
+.v2-review__naamlogo { font-size: 22px; font-weight: 500; letter-spacing: -.03em; }
+.v2-review__body { padding: 24px; }
+.v2-persoon { display: flex; align-items: center; gap: 12px; }
+.v2-bol { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 500; color: var(--donker); flex: none; object-fit: cover; }
+.v2-persoon b { display: block; font-size: 15px; font-weight: 500; line-height: 1.25; }
+.v2-persoon span { font-size: 13px; color: var(--zacht); }
+.v2-review__body p { margin: 16px 0 0; font-size: 20px; line-height: 1.2; letter-spacing: -.02em; color: var(--inkt); }
+
+
+/* ---------- Panelen ---------- */
+.v2-paneel { border-radius: var(--rond); padding: 60px 40px 40px; }
+.v2-donker { background: var(--donker); color: #fff; }
+/* Het voorbeeld geeft dit paneel een eigen hoogte en duwt de kop naar boven
+   en de voet naar onderen. De hoogte zakt mee als het scherm breder wordt,
+   omdat de kop dan op minder regels past. */
+.v2-donker.v2-paneel { display: flex; flex-direction: column; justify-content: space-between;
+  gap: 64px; min-height: clamp(624px, 1400px - 54vw, 788px); }
+/* Pastel in plaats van het volle lichtblauw, in lijn met de tegels. */
+.v2-accent { background: var(--p-blauw); color: var(--inkt); }
+.v2-accent.v2-paneel { padding: 80px 40px; }
+/* Net als het donkere paneel: kop boven, tijdlijn onderaan, met een eigen
+   minimumhoogte ertussen. */
+.v2-accent.v2-paneel { display: flex; flex-direction: column; justify-content: space-between;
+  gap: 72px; min-height: 549px; }
+@media (max-width: 899px) { .v2-paneel { padding: 24px; } }
+@media (max-width: 899px) { .v2-accent.v2-paneel { padding: 32px 24px; gap: 48px; min-height: 465px; } }
+
+/* 3. Donker statement */
+.v2-anders__voet { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: nowrap; gap: 51px; }
+.v2-msg { flex: 1 1 545px; max-width: 545px; min-width: 0; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .12); border-radius: 10px; padding: 14px 16px; display: flex; gap: 12px; }
+.v2-msg__bol { width: 32px; height: 32px; border-radius: 8px; background: var(--oranje); flex: none; }
+.v2-msg b { font-size: 14px; }
+.v2-msg time { font-size: 12px; color: rgba(255, 255, 255, .45); margin-left: 8px; }
+.v2-msg p { margin: 5px 0 0; font-size: 14px; color: rgba(255, 255, 255, .82); }
+/* Het klantlogo rechtsonder. De bestanden zijn donker op transparant, dus ze
+   worden hier naar wit omgezet; dat werkt bij een logo van één kleur. */
+.v2-anders__klant { display: flex; align-items: center; gap: 14px; flex: none; }
+.v2-anders__klant img { height: calc(var(--lh, 32px) * 1.5); width: auto; filter: brightness(0) invert(1); opacity: .92; }
+.v2-anders__naam { font-size: 26px; line-height: 1.3; font-weight: 500; letter-spacing: -.03em; color: rgba(255, 255, 255, .92); }
+.v2-anders__merk { font-size: 26px; font-weight: 500; letter-spacing: -.04em; color: rgba(255, 255, 255, .55); }
+/* Op een telefoon zakt het woordmerk onder het bericht. Deze regels staan
+   bewust ná de basisregels hierboven: een media query telt niet mee voor
+   specificiteit, dus wint anders de regel die later in het bestand staat. */
+@media (max-width: 620px) {
+  .v2-anders__voet { flex-direction: column; align-items: flex-start; }
+  .v2-msg { width: 100%; flex: none; max-width: none; }
+}
+
+
+/* ---------- 6. Werk: raster met vierkante beelden ---------- */
+.v2-werkkop { display: flex; align-items: flex-start; justify-content: space-between; gap: 32px; margin-bottom: 120px; }
+.v2-werkkop__logos {
+  display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center;
+  gap: 20px 32px; max-width: 452px;
+}
+.v2-werkkop__logos img { height: calc(var(--lh, 32px) * .8); width: auto; opacity: .85; filter: grayscale(1); }
+@media (max-width: 899px) {
+  .v2-werkkop { flex-direction: column; gap: 20px; margin-bottom: 90px; }
+  .v2-werkkop__logos { justify-content: flex-start; max-width: none; gap: 24px; }
+}
+/* Twee mensen, dus twee kolommen: de kaarten vullen de rij in plaats van als
+   twee smalle kaartjes links te blijven hangen. Verder de maten van het
+   voorbeeld: beeld vierkant met 4px ronding, naam 32px zonder vet, functie in
+   mono-hoofdletters, regel eronder op 18px. */
+.v2-raster { list-style: none; margin: 0; padding: 0; display: grid; gap: 56px 32px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.v2-raster + .v2-rule { margin-top: 120px; }
+.v2-item img, .v2-portret-leeg { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--rond); background: var(--wit); margin-bottom: 20px; }
+.v2-item h3 { font-size: clamp(28px, 2.4vw, 32px); font-weight: 500; line-height: 1; letter-spacing: -.03em; margin: 0; padding-inline: 8px; }
+.v2-item .v2-rol {
+  font-family: var(--mono); font-size: 16px; line-height: 1.2;
+  letter-spacing: -.04em; text-transform: uppercase; color: var(--inkt);
+  margin: 6px 0 22px; padding-inline: 8px;
+}
+.v2-item p:last-child { font-size: 18px; line-height: 1.2; letter-spacing: -.03em; color: rgba(50, 50, 50, .6); margin: 0; padding-inline: 8px; }
+.v2-item a { color: var(--inkt); text-underline-offset: 3px; }
+/* Plaatsvervanger zolang er geen foto van iemand is. */
+.v2-portret-leeg {
+  display: grid; place-items: center; gap: 10px;
+  background: #E3DCD2; color: rgba(50, 50, 50, .55);
+  font-family: var(--mono); font-size: 12px; text-transform: uppercase;
+}
+.v2-portret-leeg b { font-family: inherit; font-size: 46px; font-weight: 400; letter-spacing: .04em; color: rgba(50, 50, 50, .4); }

@@ -1,0 +1,61 @@
+---
+import { productLook, type Product } from "../lib/products";
+
+interface Props {
+  product: Product;
+  variant?: "featured" | "side1" | "side2" | "list";
+}
+const { product: p, variant = "list" } = Astro.props;
+const featured = variant === "featured";
+const classes = ["card", featured ? "card--featured" : "tile", variant === "side1" && "card--side-1", variant === "side2" && "card--side-2"]
+  .filter(Boolean)
+  .join(" ");
+const href = p.action === "form" ? `/resources/#${p.id}` : p.href;
+const look = productLook(p);
+---
+
+{
+  featured ? (
+    <article class={classes} data-reveal data-tone={look.tone}>
+      <div class="card__body">
+        <div class="meta">
+          {p.tag && <span class="pill">{p.tag}</span>}
+          <span>{p.category}</span>
+          {p.meta && <span class="dot" />}
+          {p.meta && <span class="read">{p.meta}</span>}
+        </div>
+        <h3 class="card__title">
+          <a href={href}>{p.title}</a>
+        </h3>
+        <p class="card__text">{p.text}</p>
+        <a class="btn" href={href}>{p.cta}</a>
+      </div>
+      <a class="card__cover" href={href} tabindex="-1" aria-hidden="true">
+        <img src={look.smiley} alt="" width="224" height="224" />
+      </a>
+    </article>
+  ) : (
+    <article class={classes} data-reveal data-tone={look.tone}>
+      <header class="tile__head">
+        <span class="tile__label">Resource:</span>
+        <span class="tile__cat">{p.category}</span>
+      </header>
+      <div class="tile__main">
+        {p.meta && <p class="tile__meta">{p.meta}</p>}
+        <h3 class="card__title tile__title">
+          <a href={href}>{p.title}</a>
+        </h3>
+        <div class="tile__art" aria-hidden="true">
+          <img src={look.smiley} alt="" width="64" height="64" />
+        </div>
+      </div>
+      <footer class="tile__foot">
+        <span></span>
+        <a class="tile__cta" href={href} tabindex="-1" aria-hidden="true">
+          {p.cta}
+          <svg viewBox="0 0 16 8" aria-hidden="true"><path d="M1 4h13M11 1l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </a>
+      </footer>
+    </article>
+  )
+}

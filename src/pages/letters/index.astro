@@ -1,0 +1,62 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PostCard from "../../components/PostCard.astro";
+import SubscribeForm from "../../components/SubscribeForm.astro";
+import { categoriesOf, getLetters, slugify } from "../../lib/letters";
+
+const letters = await getLetters();
+const categories = categoriesOf(letters);
+const visible = Math.min(9, letters.length);
+---
+
+<Layout
+  title="Letters — Webjoy"
+  description="All letters on design thinking, craft, business, mindset and lifestyle design. Free, twice a week."
+  active="letters"
+>
+  <section class="page-hero">
+    <div class="zwever zwever--a zwever--1" aria-hidden="true"><img src="/assets/smileys-v2/smiley-v-1.svg" alt="" width="112" height="112" /></div>
+    <div class="zwever zwever--b zwever--2" aria-hidden="true"><img src="/assets/smileys-v2/smiley-v-4.svg" alt="" width="72" height="72" style="--d: .2s" /></div>
+    <div class="container">
+      <p class="hero__eyebrow">The Letters</p>
+      <h1>Deep dives on design, lifestyle &amp; digital business.</h1>
+      <p class="page-hero__lead">Two free letters a week to help you think better, design better and build a life you enjoy.</p>
+      <SubscribeForm id="email-hero" />
+    </div>
+  </section>
+
+  <section class="section section--flush" id="letters">
+    <div class="container">
+      <div class="filterbar" id="filterbar">
+        <div class="filterbar__chips" role="group" aria-label="Filter by topic">
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">All<span class="count">{letters.length}</span></button>
+          {categories.map(([name, count]) => (
+            <button class="chip" type="button" data-filter={slugify(name)} aria-pressed="false">{name}<span class="count">{count}</span></button>
+          ))}
+          <button class="chip chip--saved" type="button" data-filter="saved" aria-pressed="false">
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.5 2h9v12L8 10.5 3.5 14z" stroke="currentColor" fill="none" stroke-width="1.5" stroke-linejoin="round"></path></svg>Saved<span class="count" data-saved-count>0</span>
+          </button>
+        </div>
+        <label class="filterbar__search">
+          <span class="sr-only">Filter letters</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" fill="none" stroke-width="1.8"></circle><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
+          <input id="letters-q" type="search" placeholder="Filter letters" autocomplete="off" />
+        </label>
+      </div>
+      <div class="resultbar">
+        <p id="result-count" aria-live="polite">Showing {visible} of {letters.length} letters</p>
+        <button type="button" class="linkbtn" id="clear-filters" hidden>Clear filters</button>
+      </div>
+      <div class="cards" id="letters-grid">
+        {letters.map((l, i) => <PostCard letter={l} variant="list" more={i >= 9} />)}
+        <div class="cards__empty" id="letters-empty" hidden>
+          <p data-empty-text>No letters match your search.</p>
+          <button class="btn btn--sm btn--ghost" type="button" data-reset>Reset filters</button>
+        </div>
+      </div>
+      {letters.length > 9 && (
+        <div class="load-more"><button class="btn" id="load-more" type="button">Load more superpowers</button></div>
+      )}
+    </div>
+  </section>
+</Layout>

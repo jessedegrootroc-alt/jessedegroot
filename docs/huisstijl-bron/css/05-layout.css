@@ -1,0 +1,85 @@
+/* 05-layout.css — letterlijk uit huisstijl.css geknipt.
+   huisstijl.css is het complete, werkende bestand; dit is
+   alleen om snel iets op te zoeken. De media queries staan
+   onderaan huisstijl.css en zitten NIET in dit bestand. */
+
+/* ---------- 8. Rijen met actie ---------- */
+.v2-rijen { list-style: none; margin: 116px 0 0; padding: 0; }
+.v2-rij {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: nowrap;
+  padding: 50px 0 49px; border-top: 1px solid var(--rand);
+}
+.v2-rij h3 { font-size: 40px; line-height: 1; font-weight: 500; letter-spacing: -.03em; margin: 0; }
+.v2-rij p { margin: 8px 0 0; font-size: 15.5px; color: var(--zacht); max-width: 56ch; }
+
+
+/* ---------- 5. Accentpaneel met tijdlijn ---------- */
+.v2-tijdlijn { display: grid; gap: 8px; margin: 0; }
+/* Het voorbeeld houdt deze kolom op 90px; "Met Webjoy" en "Zelf werven"
+   zijn langer dan hun Engelse tegenhangers, dus mag de kolom meegroeien.
+   Anders breekt het label over twee regels. */
+@media (min-width: 900px) { .v2-tijdlijn { grid-template-columns: minmax(90px, max-content) 720px; column-gap: 48px; align-items: center; } }
+.v2-tijdlijn__label { font-family: var(--mono); font-size: 16px; line-height: .96; text-transform: uppercase; color: var(--inkt); }
+.v2-tijdlijn__rij { display: flex; gap: 4px; }
+.v2-balk { display: flex; align-items: center; border-radius: 4px; padding: 8px; font-size: 16px; line-height: .96; white-space: nowrap; min-width: max-content; }
+.v2-balk--vol { background: var(--donker); color: #fff; }
+/* Het voorbeeld tekent deze balk met een haarlijn binnenin, geen rand. */
+.v2-balk--leeg { box-shadow: inset 0 0 0 .5px var(--inkt); color: var(--inkt); }
+
+
+/* ---------- 4. Aanpak: tabbladen ---------- */
+/* Tabbladen als mappenruiters: de actieve ruiter is hoger en heeft dezelfde
+   kleur als het paneel eronder, de rest staat lager en in de paginakleur. */
+/* Breder dan de tekstbak: 10px kantlijn, net als de panelen. */
+.v2-tabs { max-width: 1440px; margin: 120px auto 0; padding: 0 10px; }
+/* De drie ruiters blijven altijd naast elkaar: wikkelen gaf een losse ruiter
+   op een tweede regel, en dan leest het niet meer als één rij mappen. Past het
+   echt niet, dan schuift de rij horizontaal. */
+.v2-tabs__lijst {
+  display: flex; align-items: flex-end; gap: 0; flex-wrap: nowrap;
+  overflow-x: auto; scrollbar-width: none;
+}
+.v2-tabs__lijst::-webkit-scrollbar { display: none; }
+/* De drie ruiters vullen samen de breedte van het paneel eronder, zodat de
+   laatste gelijk eindigt met de rechterrand. Ze groeien vanaf hun eigen
+   tekstbreedte, dus de langste blijft de breedste. */
+.v2-tab { flex: 1 1 auto; min-width: 0; }
+.v2-tab {
+  padding: 20px 40px; border: 0; border-radius: var(--rond-klein) var(--rond-klein) 0 0;
+  background: transparent; color: rgba(50, 50, 50, .5);
+  font: inherit; font-size: 48px; font-weight: 500; letter-spacing: -.04em;
+  line-height: 1; cursor: pointer; text-align: center;
+  transition: color .2s, background .2s;
+}
+.v2-tab[aria-selected="true"] { padding: 24px 40px; background: var(--wit); color: var(--inkt); }
+/* Alleen de actieve ruiter is links rond; een inactieve sluit vierkant aan
+   op de ruiter ernaast, precies zoals op het voorbeeld. */
+.v2-tab[aria-selected="false"] { border-top-left-radius: 0; }
+/* De bovenhoek onder de actieve ruiter blijft vierkant, zodat ruiter en paneel
+   één vlak vormen. Staat de ruiter in het midden, dan zijn beide hoeken rond. */
+.v2-tabs__paneel { background: var(--wit); border-radius: var(--rond); padding: 48px 40px 16px; }
+.v2-tabs__paneel[data-ruiter="eerste"] { border-top-left-radius: 0; }
+.v2-tabs__paneel[data-ruiter="laatste"] { border-top-right-radius: 0; }
+.v2-tabs__paneel > p { font-size: 20px; line-height: 1.2; color: var(--inkt); margin: 0; }
+.v2-steps { margin-top: 11px; }
+.v2-step { display: grid; gap: 23px; padding: 24px 0; }
+.v2-step + .v2-step { border-top: 1px solid var(--rand); margin-top: 9px; }
+@media (min-width: 900px) {
+  .v2-step { grid-template-columns: 210px minmax(0, 1fr); gap: 16px 80px; align-items: center; padding: 40px 0 32px; }
+}
+/* Gewicht 500 voor koppen en 400 voor tekst, zoals de rest van de site. Op
+   gewicht 400 was er alleen een verschil in grootte en las de kop niet als kop. */
+.v2-step dt { font-size: clamp(24px, 2.4vw, 32px); font-weight: 500; letter-spacing: -.04em; line-height: 1.1; margin: 0; }
+.v2-step dd { margin: 0; font-size: 18px; line-height: 1.45; letter-spacing: -.01em; font-weight: 400; color: var(--tekst-twee); }
+
+/* Chips onder een stap waar meerdere dingen onder vallen, zoals in het
+   voorbeeld onder "Wireframes". Maten één op één overgenomen. */
+.v2-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.v2-chips span {
+  padding: 9px 16px; border-radius: 999rem; background: rgba(50, 50, 50, .06);
+  font-weight: 500; font-size: 16px; line-height: .96; letter-spacing: -.03em;
+}
+@media (max-width: 899px) {
+  .v2-tabs__paneel { padding: 32px 24px 16px; }
+  .v2-step { padding: 24px 0 20px; }
+}

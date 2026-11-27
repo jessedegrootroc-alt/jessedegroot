@@ -1,0 +1,130 @@
+/* 06-animaties.css — letterlijk uit huisstijl.css geknipt.
+   huisstijl.css is het complete, werkende bestand; dit is
+   alleen om snel iets op te zoeken. De media queries staan
+   onderaan huisstijl.css en zitten NIET in dit bestand. */
+
+/* ---------- Onthullen ---------- */
+.v2-w { display: inline-block; color: rgba(50, 50, 50, .22); transition: color .7s var(--veer); transition-delay: var(--w, 0s); }
+.v2-zichtbaar .v2-w { color: inherit; }
+.v2-op { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--veer), transform .8s var(--veer); transition-delay: var(--d, 0s); }
+.v2-zichtbaar.v2-op, .v2-zichtbaar .v2-op { opacity: 1; transform: none; }
+
+/* Donkere en accentvlakken draaien de tekstkleuren om. Deze regels staan ná de
+   lichte varianten, want ze wegen even zwaar en de laatste wint. */
+.v2-donker .v2-muted { color: rgba(255, 255, 255, .42); }
+.v2-accent .v2-muted { color: rgba(50, 50, 50, .42); }
+.v2-donker .v2-oog { color: rgba(255, 255, 255, .7); }
+.v2-accent .v2-oog { color: rgba(50, 50, 50, .7); }
+.v2-donker .v2-w { color: rgba(255, 255, 255, .26); }
+.v2-accent .v2-w { color: rgba(50, 50, 50, .22); }
+.v2-donker.v2-zichtbaar .v2-w, .v2-zichtbaar .v2-donker .v2-w { color: #fff; }
+.v2-accent.v2-zichtbaar .v2-w, .v2-zichtbaar .v2-accent .v2-w { color: var(--inkt); }
+.v2-donker.v2-zichtbaar .v2-muted .v2-w, .v2-zichtbaar .v2-donker .v2-muted .v2-w { color: rgba(255, 255, 255, .42); }
+.v2-zichtbaar .v2-muted .v2-w { color: rgba(50, 50, 50, .4); }
+
+
+/* ---------- Zwevende smileys ----------
+   Letterlijk overgenomen uit de bestaande homepage (index.html): dezelfde
+   maten, plekken, vertragingen en bewegingen. Alles staat absoluut, vangt geen
+   muis en zit op z-index 0, dus de indeling van het voorbeeld blijft intact.
+   Het voorbeeld heeft deze smileys niet; ze zijn het handelsmerk van Webjoy. */
+.v2-zwever { position: absolute; opacity: .85; z-index: 0; pointer-events: none; will-change: transform; }
+.v2-zwever img {
+  display: block; width: 100%; height: 100%; object-fit: contain;
+  animation: v2-popin .6s cubic-bezier(.16, 1, .3, 1) both; animation-delay: var(--d, 0s);
+}
+@keyframes v2-popin { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: scale(1); } }
+
+/* De zweefbeweging hoort op de omhullende div, niet op de <img>: die heeft de
+   pop-in al en twee animaties op transform vechten met elkaar. */
+@keyframes v2-zweef-1 {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  25%      { transform: translate(10px, -12px) rotate(4deg); }
+  75%      { transform: translate(-8px, 8px) rotate(-3deg); }
+}
+@keyframes v2-zweef-2 {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  25%      { transform: translate(-12px, 10px) rotate(-5deg); }
+  75%      { transform: translate(9px, -6px) rotate(3deg); }
+}
+@keyframes v2-zweef-3 {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  25%      { transform: translate(8px, 9px) rotate(3deg); }
+  75%      { transform: translate(-9px, -7px) rotate(-4deg); }
+}
+.v2-zweef-1 { animation: v2-zweef-1 9s ease-in-out infinite; }
+.v2-zweef-2 { animation: v2-zweef-2 11s ease-in-out infinite; }
+.v2-zweef-3 { animation: v2-zweef-3 7.5s ease-in-out infinite; }
+
+/* Maat en plek per smiley. Breedte, zijkant en de afstand tot de linker- of
+   rechterrand komen uit index.html (.gl-shape-1 t/m 4). Alleen de hoogte is
+   herrekend: daar staat een percentage van een hero van 502px met de kop op
+   80, hier is de hero 900 hoog met de kop op 240. Deze pixels zetten ze op
+   het scherm op dezelfde plek: in de band tussen de balk en de kop. */
+.v2-zwever-1 { width: 64px; height: 64px; top: 90px; left: 6%; }
+.v2-zwever-2 { width: 48px; height: 48px; top: 142px; right: 8%; }
+.v2-zwever-3 { width: 34px; height: 34px; top: 86px; right: 22%; }
+.v2-zwever-4 { width: 22px; height: 22px; top: 98px; left: 26%; }
+
+/* Onder 900px schuift de kop omhoog naar 140px en is de enige lege strook de
+   band tussen de zwevende balk (tot 82) en die kop. Daar passen ze alleen
+   kleiner. Groter of lager gezet liggen ze over de titel, en dan is de kop
+   niet meer te lezen. */
+@media (max-width: 899px) {
+  .v2-zwever-1 { width: 44px; height: 44px; top: 88px;  left: 4%;   right: auto; }
+  .v2-zwever-2 { width: 34px; height: 34px; top: 94px;  right: 6%;  left: auto; }
+  .v2-zwever-3 { width: 26px; height: 26px; top: 86px;  right: 24%; left: auto; }
+  .v2-zwever-4 { width: 20px; height: 20px; top: 100px; left: 30%;  right: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v2 *, .v2 *::before, .v2 *::after { animation: none !important; transition: none !important; }
+  .v2-op { opacity: 1; transform: none; }
+  .v2-w { color: inherit; }
+  .v2-donker .v2-w, .v2-accent .v2-w { color: #fff; }
+}
+
+/* Het voorbeeld laat de koppen en knoppen op tablet en telefoon niet
+   meekrimpen met de breedte: kop 48, lead 20, knop 24 en tegelkop 32 blijven
+   staan. Mijn vloeiende maten zakten daar naar 40, 17, 18 en 22. */
+@media (max-width: 899px) {
+  .v2-sectie { padding-top: 171px; }
+  .v2-container { padding: 0 12px; }
+  .v2-xl { font-size: 48px; }
+  .v2-tab { font-size: 24px; padding: 16px; }
+  .v2-tab[aria-selected="true"] { padding: 24px 16px; }
+  .v2-tabs { margin-top: 144px; padding: 0 12px; }
+  .v2-sectie--prijs { padding: 121px 0 112px; }
+  .v2-sectie--accent { padding-top: 24px; }
+  .v2-sectie--team { padding-top: 148px; }
+  .v2-sectie--acties { padding: 121px 0 116px; }
+  .v2-rijen { margin-top: 148px; }
+  .v2-rij { flex-direction: column; align-items: flex-start; gap: 20px; padding: 24px 0; }
+  .v2-rij h3 { font-size: 28px; }
+  .v2-raster { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 12px; }
+  .v2-lg { font-size: 48px; line-height: 1; }
+  .v2-container--rand { padding: 0 12px; }
+  .v2-sectie--paneel { padding-top: 125px; }
+  .v2-donker.v2-paneel { min-height: 655px; }
+  .v2-lead { font-size: 20px; line-height: 1.2; }
+  .v2-btn { font-size: 24px; }
+  .v2-svc h3 { font-size: 32px; }
+  .v2-diensten { gap: 12px; }
+  .v2-werk__kop { flex-direction: column; align-items: flex-start; }
+  .v2-ticker { flex-direction: column; align-items: flex-start; gap: 18px; margin-top: 54px; }
+  .v2-marquee { width: 100%; }
+  #reviews { padding-top: 119px; }
+  .v2-reviews { padding-top: 59px; }
+  /* Op een telefoon veeg je door de strook; de pijlen verdwijnen daar. */
+  .v2-navpijlen { display: none; }
+  .v2-contact .v2-oog, .v2-contact .v2-xl { margin-bottom: 48px; }
+  .v2-sectie--contact { padding-top: 80px; }
+}
+
+/* Op een telefoon passen drie ruiters niet op één regel met de 24px van het
+   voorbeeld; daar zakt de tekst mee. Dit blok staat als laatste, want een
+   media query telt niet mee voor specificiteit. */
+@media (max-width: 620px) {
+  .v2-tab { padding: 12px; font-size: clamp(14px, 3.9vw, 22px); }
+  .v2-tab[aria-selected="true"] { padding: 14px 12px; }
+}

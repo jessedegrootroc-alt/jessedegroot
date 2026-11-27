@@ -1,0 +1,16 @@
+/* 02-typografie.css — letterlijk uit huisstijl.css geknipt.
+   huisstijl.css is het complete, werkende bestand; dit is
+   alleen om snel iets op te zoeken. De media queries staan
+   onderaan huisstijl.css en zitten NIET in dit bestand. */
+
+/* ---------- Typografie ---------- */
+.v2-xl { font-size: 72px; line-height: 1.1; letter-spacing: -.05em; font-weight: 500; margin: 0; }
+.v2-lg { font-size: clamp(2rem, 5.2vw, 60px); line-height: 1; letter-spacing: -.04em; font-weight: 500; margin: 0; }
+.v2-muted { color: rgba(50, 50, 50, .4); }
+.v2-oog {
+  font-family: var(--mono);
+  font-size: 14px; line-height: .96; text-transform: uppercase; color: var(--inkt); margin: 0 0 48px;
+}
+.v2-lead { font-size: clamp(17px, 1.4vw, 20px); line-height: 1.2; letter-spacing: -.02em; color: var(--inkt); max-width: 790px; margin: 24px 0 0; }
+.v2-hero .v2-lead { font-size: clamp(17px, 1.6vw, 22px); }
+.v2-rule { height: 1px; background: var(--rand); border: 0; margin: 0; }
