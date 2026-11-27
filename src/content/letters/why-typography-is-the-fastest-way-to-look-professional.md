@@ -1,7 +1,8 @@
 ---
 title: "Why typography is the fastest way to look professional"
 excerpt: "Two fonts, one scale, zero excuses."
-category: "Craft"
+category: "Self-improvement"
+thumb: "Type"
 date: 2026-09-29
 readMinutes: 7
 takeaways:

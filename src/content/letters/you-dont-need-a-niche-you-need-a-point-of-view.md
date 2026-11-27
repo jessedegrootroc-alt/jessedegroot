@@ -1,7 +1,8 @@
 ---
 title: "You don’t need a niche, you need a point of view"
 excerpt: "If you’re a designer, creator, freelancer, or anyone else who is trying to “make it” doing something meaningful, you’re probably…"
-category: "Business"
+category: "Entrepreneurship"
+thumb: "No niche"
 date: 2026-11-17
 takeaways:
   - "A niche tells people what you do, a point of view tells them why they should care"

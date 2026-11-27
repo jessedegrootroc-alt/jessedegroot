@@ -1,7 +1,8 @@
 ---
 title: "Self-discipline is easy, actually"
 excerpt: "Clarity vs force."
-category: "Mindset"
+category: "Lifestyle"
+thumb: "Clarity"
 date: 2026-11-12
 readMinutes: 5
 takeaways:

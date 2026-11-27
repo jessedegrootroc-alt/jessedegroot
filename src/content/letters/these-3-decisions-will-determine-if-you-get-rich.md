@@ -1,7 +1,8 @@
 ---
 title: "These 3 decisions will determine if you get rich"
 excerpt: "Delusional goals rewire your brain."
-category: "Mindset"
+category: "Entrepreneurship"
+thumb: "3 decisions"
 date: 2026-11-03
 readMinutes: 6
 takeaways:

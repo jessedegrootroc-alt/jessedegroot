@@ -172,10 +172,10 @@ export function renderWelcomeEmail(letters: Letter[], site: URL | string, unsubs
   const text = `margin:0 0 20px;font-family:${EMAIL.font};font-size:17px;line-height:28px;color:${EMAIL.body};`;
   const content = `
       <h1 class="em-h" style="margin:0 0 16px;font-family:${EMAIL.font};font-size:32px;line-height:38px;font-weight:700;color:${EMAIL.ink};letter-spacing:-0.02em;">You’re in. Welcome to ${SITE_NAME}.</h1>
-      <p class="em-t" style="${text}">Thanks for confirming your email address. Twice a week I send one letter about design, the internet and the future. Short, practical, no filler.</p>
+      <p class="em-t" style="${text}">Thanks for confirming your email address. Every week I send one letter about personal growth, clear thinking and building a life you enjoy. Short, practical, no filler.</p>
       <p class="em-t" style="${text}">While you wait for the next one, these three are a good place to start:</p>
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 24px;">${picks}</table>
-      <p class="em-t" style="${text}">One question: what is the biggest thing you are stuck on in your design career right now? Just hit reply. I read every answer, and it decides what I write next.</p>
+      <p class="em-t" style="${text}">One question: what is the biggest thing you are stuck on in your life or work right now? Just hit reply. I read every answer, and it decides what I write next.</p>
       <p class="em-t" style="margin:0;font-family:${EMAIL.font};font-size:17px;line-height:28px;color:${EMAIL.body};">${AUTHOR}</p>`;
   return shell({
     title: `Welcome to ${SITE_NAME}`,

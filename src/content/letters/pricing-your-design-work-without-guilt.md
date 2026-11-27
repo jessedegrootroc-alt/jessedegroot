@@ -1,7 +1,8 @@
 ---
 title: "Pricing your design work without guilt"
 excerpt: "Charge for the outcome, not the hours."
-category: "Business"
+category: "Entrepreneurship"
+thumb: "Price it"
 date: 2026-09-24
 readMinutes: 9
 takeaways:

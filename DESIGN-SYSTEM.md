@@ -38,25 +38,26 @@ alleen kleur, letter, vorm, knoppen, beweging en smileys zijn van de huisstijl. 
 | Onderdeel | Hoe |
 |---|---|
 | Kop | Boven de vouw doorzichtig en breed. Na 24px scrollen een witte balk (`rgba(255,255,255,.94)`, rand `--rand`, blur 12) die krimpt naar 1040px. Links hebben een smiley die opengroeit bij aanwijzen. |
-| Tegel (letter, resource) | Wit, rand `--lijn`, 25,6px. Kop met "Letter:" en categorie, tekst met leestijd, titel en twee regels intro, rechts een pastel vlak met de smiley van het onderwerp, voet met auteur en de zwarte pil "Read letter". Hover: titel onderstreept, vlak 8px breder, smiley kantelt en groeit, pijl schuift in. |
-| Uitgelichte kaart | Wit, 38,4px, tekst bovenaan, daaronder een pastel vlak met een grote smiley. |
-| Chips | De witte pil met rand `--rand`. Aan = het hele vlak donker. |
+| Letterkaart | Wit, rand `--lijn`, 25,6px. Kop met "Letter:", een stip in de kleur van het thema (rand in de volle kleur van de smiley) en het thema; gecentreerd de leestijd en de titel; daaronder een thumbnail die onder de voet wegvalt; voet met datum en de zwarte pil "Read letter". Hover: titel onderstreept en de thumbnail zoomt zacht in. Geen smiley op deze kaart. |
+| Resourcekaart | Dezelfde opbouw als de oude tegel: kop, tekst met een smiley rechts, voet met knop. |
+| Uitgelichte kaart | Wit, 38,4px, tekst bovenaan, daaronder de thumbnail van de letter over de volle breedte. |
+| Chips | De witte pil met rand `--rand`. Een onderwerp-chip heeft de pastel van zijn smiley. Gekozen = dezelfde vulling met een rand van 2px: in de volle kleur van het gezicht van die smiley (bij een neutrale chip in inkt). Nooit zwart. |
 | Paneel | `.band`: donker, 38,4px, één zin, één knop, één smiley op 20%. |
 | Nieuwsbriefblok in een letter | Pastelblauw paneel met een wit veld. |
 | Aandachtsblok | "In this letter" is een tip in `--p-mint`. Hooguit twee per artikel. |
 | Voet | Donker (`#1A1A1A`), gebroken witte tekst, wit logo. |
 
-**Onderwerpen.** Elk onderwerp heeft één pastel en één smiley, overal gelijk (`topicOf()` in `src/lib/letters.ts`):
+**Thema's.** De letters gebruiken de vijf hoofdthema's van de Koe Letter (thedankoe.com). Elk thema heeft één pastel en één smiley, overal gelijk (`topicOf()` in `src/lib/letters.ts`):
 
-| Onderwerp | Pastel | Smiley |
+| Thema | Pastel | Smiley |
 |---|---|---|
-| Design thinking | `--p-geel` | 3 |
-| Business | `--p-mint` | 9 |
-| Mindset | `--p-blauw` | 2 |
-| Craft | `--p-oranje` | 4 |
+| Entrepreneurship | `--p-mint` | 9 |
 | Lifestyle | `--p-roze` | 1 |
+| Mental mastery | lila `#CCB4E6` (de cirkel van smiley 2) | 2 |
+| Philosophy | `--p-geel` | 3 |
+| Self-improvement | `--p-oranje` | 4 |
 
-Smileys 5, 6 en 7 (omgekeerd opgebouwd) worden niet gebruikt. `smiley-v-4` is de oranje en blijft voor de actie (knop en navigatie).
+De filterchips op het letters-overzicht hebben dezelfde pastel als de smiley van hun thema. Smileys 5, 6 en 7 (omgekeerd opgebouwd) worden niet gebruikt. `smiley-v-4` is de oranje en blijft voor de actie (knop en navigatie).
 
 **Smileys.** Altijd achter de tekst, `pointer-events: none`, `aria-hidden`. Zwevend in de kop van de homepage en het letters-overzicht (`.zwever`), half buiten beeld in de kunstvlakken van kaarten, één op 20% in het paneel.
 
@@ -88,3 +89,9 @@ Controleer op 375, 768 en 1280 breed.
 1. Gebruik een token; maak geen nieuwe kleur, maat of ronding.
 2. Wil je iets toevoegen dat hier niet staat? Zet het eerst in dit bestand en daarna in `styles.css`.
 3. Draai de audit voor je oplevert en bekijk de pagina op telefoon.
+
+## Thumbnails
+
+Elke letter heeft een thumbnail (8:5). Heb je in het CMS bij *Thumbnail image* een eigen afbeelding gekozen, dan wordt die gebruikt op de kaart, op de uitgelichte kaart en bovenaan de letter.
+Zonder afbeelding maakt de build er zelf een (`/thumbs/<letter>.png`, `src/lib/og.ts`): de pastel van het thema, een zachte vorm in de volle kleur van het thema en een paar grote woorden in inkt.
+Die woorden zet je in het CMS bij *Thumbnail text* (bijvoorbeeld "Top 1%" of "36 months"); leeg = de eerste twee woorden van de titel.

@@ -1,7 +1,8 @@
 ---
 title: "A complete knowledge base of design thinking"
 excerpt: "The design thinking model, scientific validation, historical context, assessment questions and practices, and deep nuances."
-category: "Design thinking"
+category: "Mental mastery"
+thumb: "Design thinking"
 date: 2026-11-24
 takeaways:
   - "The 5 stages of design thinking and what each one is actually for"

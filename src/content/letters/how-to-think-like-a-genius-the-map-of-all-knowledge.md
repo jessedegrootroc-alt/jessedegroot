@@ -1,7 +1,8 @@
 ---
 title: "How to think like a genius (the map of all knowledge)"
 excerpt: "Become a second-tier thinker."
-category: "Craft"
+category: "Philosophy"
+thumb: "Genius"
 date: 2026-10-27
 readMinutes: 11
 takeaways:

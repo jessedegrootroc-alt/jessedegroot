@@ -2,7 +2,7 @@
 import Layout from "../../layouts/Layout.astro";
 import PostCard from "../../components/PostCard.astro";
 import SubscribeForm from "../../components/SubscribeForm.astro";
-import { categoriesOf, getLetters, slugify } from "../../lib/letters";
+import { categoriesOf, getLetters, slugify, topicOf } from "../../lib/letters";
 
 const letters = await getLetters();
 const categories = categoriesOf(letters);
@@ -11,7 +11,7 @@ const visible = Math.min(9, letters.length);
 
 <Layout
   title="Letters — Webjoy"
-  description="All letters on design thinking, craft, business, mindset and lifestyle design. Free, twice a week."
+  description="All letters on entrepreneurship, lifestyle, mental mastery, philosophy and self-improvement. Free, a new one every week."
   active="letters"
 >
   <section class="page-hero">
@@ -19,8 +19,8 @@ const visible = Math.min(9, letters.length);
     <div class="zwever zwever--b zwever--2" aria-hidden="true"><img src="/assets/smileys-v2/smiley-v-4.svg" alt="" width="72" height="72" style="--d: .2s" /></div>
     <div class="container">
       <p class="hero__eyebrow">The Letters</p>
-      <h1>Deep dives on design, lifestyle &amp; digital business.</h1>
-      <p class="page-hero__lead">Two free letters a week to help you think better, design better and build a life you enjoy.</p>
+      <h1>Practical letters on growing as a person.</h1>
+      <p class="page-hero__lead">A free letter every week to help you think clearer, grow faster and build a life you enjoy.</p>
       <SubscribeForm id="email-hero" />
     </div>
   </section>
@@ -31,7 +31,7 @@ const visible = Math.min(9, letters.length);
         <div class="filterbar__chips" role="group" aria-label="Filter by topic">
           <button class="chip" type="button" data-filter="all" aria-pressed="true">All<span class="count">{letters.length}</span></button>
           {categories.map(([name, count]) => (
-            <button class="chip" type="button" data-filter={slugify(name)} aria-pressed="false">{name}<span class="count">{count}</span></button>
+            <button class="chip" type="button" data-filter={slugify(name)} data-tone={topicOf(name).tone} aria-pressed="false">{name}<span class="count">{count}</span></button>
           ))}
           <button class="chip chip--saved" type="button" data-filter="saved" aria-pressed="false">
             <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.5 2h9v12L8 10.5 3.5 14z" stroke="currentColor" fill="none" stroke-width="1.5" stroke-linejoin="round"></path></svg>Saved<span class="count" data-saved-count>0</span>

@@ -1,7 +1,8 @@
 ---
 title: "You can learn design in 2 weeks"
 excerpt: "I know it sounds insane."
-category: "Craft"
+category: "Mental mastery"
+thumb: "2 weeks"
 date: 2026-11-05
 takeaways:
   - "What “learning design” really means (and what it doesn’t)"

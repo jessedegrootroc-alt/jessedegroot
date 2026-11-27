@@ -39,7 +39,7 @@ collections:
       - label: Category
         name: category
         widget: select
-        options: ["Design thinking", "Business", "Mindset", "Craft", "Lifestyle"]
+        options: ["Entrepreneurship", "Lifestyle", "Mental mastery", "Philosophy", "Self-improvement"]
         hint: "To add a new category, add it to this list in public/admin/config.yml"
       - { label: Short description, name: excerpt, widget: text, hint: "Shown on the cards and in search results (1–2 sentences)" }
       - label: Key takeaways
@@ -50,7 +50,8 @@ collections:
         summary: "{{fields.takeaway}}"
         field: { label: Takeaway, name: takeaway, widget: string }
       - { label: Read time (minutes), name: readMinutes, widget: number, required: false, value_type: int, min: 1, hint: "Leave empty to calculate it from the text" }
-      - { label: Image (16:9), name: image, widget: image, required: false, hint: "Optional. Shown above the letter and on its card. Add alt text for photos in the text itself." }
+      - { label: Thumbnail image, name: image, widget: image, required: false, hint: "Optional. Your own picture for the card and the top of the letter (landscape, about 1600 x 1000). Leave empty to use the generated thumbnail." }
+      - { label: Thumbnail text, name: thumb, widget: string, required: false, hint: "The few words on the generated thumbnail, e.g. 'Top 1%' or '36 months'. Only used when there is no thumbnail image." }
       - { label: Draft, name: draft, widget: boolean, default: false, hint: "Drafts are not published" }
       - label: Text
         name: body

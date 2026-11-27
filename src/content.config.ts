@@ -14,8 +14,10 @@ const letters = defineCollection({
     readMinutes: z.number().optional(),
     // The checklist in the "In this letter" box at the top.
     takeaways: z.array(z.string()).default([]),
-    // Optional: a photo or illustration (16:9) shown above the text and on the card.
+    // Optional: your own thumbnail (photo or illustration, 8:5). Without it a typographic thumbnail is generated from `thumb`.
     image: z.string().optional(),
+    // Optional: the few words printed on the generated thumbnail, e.g. "Top 1%". Empty = the first words of the title.
+    thumb: z.string().optional(),
     // Drafts are visible while running locally, but never published.
     draft: z.boolean().default(false),
   }),

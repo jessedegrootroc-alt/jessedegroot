@@ -1,7 +1,8 @@
 ---
 title: "The 5 fundamentals of visual hierarchy"
 excerpt: "Master these and everything you make gets better."
-category: "Craft"
+category: "Self-improvement"
+thumb: "5 rules"
 date: 2026-10-08
 readMinutes: 7
 takeaways:

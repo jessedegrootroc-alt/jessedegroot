@@ -12,6 +12,7 @@ import {
   readLabel,
   readMinutes,
   slugify,
+  thumbUrl,
   topicOf,
 } from "../../lib/letters";
 
@@ -93,7 +94,7 @@ const link = `<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"
     </header>
 
     <div class="article-cover" data-tone={topic.tone}>
-      {image ? <img class="is-photo" src={image} alt="" width="1280" height="720" /> : <img src={topic.smiley} alt="" width="320" height="320" aria-hidden="true" />}
+      <img class="is-photo" src={thumbUrl(letter)} alt="" width="800" height="500" />
     </div>
 
     <div class="container article-layout">
@@ -136,11 +137,11 @@ const link = `<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"
             </div>
           </div>
           <nav class="pager" aria-label="More letters">
-            {newer
-              ? <a class="pager__item pager__item--prev" href={letterUrl(newer)}><span>← Newer letter</span><strong>{newer.data.title}</strong></a>
-              : <span class="pager__item pager__item--empty"></span>}
             {older
-              ? <a class="pager__item pager__item--next" href={letterUrl(older)}><span>Older letter →</span><strong>{older.data.title}</strong></a>
+              ? <a class="pager__item pager__item--prev" href={letterUrl(older)}><span>← Older letter</span><strong>{older.data.title}</strong></a>
+              : <span class="pager__item pager__item--empty"></span>}
+            {newer
+              ? <a class="pager__item pager__item--next" href={letterUrl(newer)}><span>Newer letter →</span><strong>{newer.data.title}</strong></a>
               : <span class="pager__item pager__item--empty"></span>}
           </nav>
         </div>
@@ -152,8 +153,8 @@ const link = `<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"
        placeholders <div data-newsletter="inline"></div> and <div data-newsletter="box"></div> for these). -->
   <template id="newsletter-box-tpl">
     <div class="callout">
-      <h3 data-slot="heading">Get 2 free letters a week</h3>
-      <p data-slot="text">Join 196,000+ designers reading about design, the internet and the future.</p>
+      <h3 data-slot="heading">Get a free letter every week</h3>
+      <p data-slot="text">Practical ideas on personal growth, clear thinking and a life you enjoy.</p>
       <SubscribeForm id="email-box" />
     </div>
   </template>

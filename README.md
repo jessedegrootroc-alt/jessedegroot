@@ -114,7 +114,7 @@ De site volgt de Webjoy-huisstijl (crème pagina, Google Sans Flex, zwarte pil a
 de regels voor lopende tekst in [BLOG-STIJL.md](BLOG-STIJL.md) en hoe de site het invult in [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md), met daarin ook hoe je
 `tools/design-audit.js` draait om afwijkingen te meten. `public/tokens.css` verandert niet.
 
-**Een letter met beeld:** vul in het CMS bij *Image (16:9)* een afbeelding in. Die komt in het grote vlak boven de tekst. Zonder afbeelding staat daar een pastel vlak met de smiley van de categorie.
+**Thumbnail van een letter:** kies in het CMS bij *Thumbnail image* een eigen afbeelding (liggend, ongeveer 1600 × 1000). Die komt op de kaart en bovenaan de letter. Zonder afbeelding maakt de site zelf een thumbnail met een paar grote woorden in de kleur van het thema; die woorden zet je bij *Thumbnail text*.
 
 ## Waar staat wat
 

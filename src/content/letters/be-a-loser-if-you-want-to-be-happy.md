@@ -2,6 +2,7 @@
 title: "Be a loser — if you want to be happy"
 excerpt: "Why fitting in will make you unsuccessful."
 category: "Lifestyle"
+thumb: "Be a loser"
 date: 2026-10-15
 readMinutes: 6
 takeaways:

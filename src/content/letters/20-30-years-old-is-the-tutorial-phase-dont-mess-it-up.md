@@ -1,7 +1,8 @@
 ---
 title: "20–30 years old is the tutorial phase, don’t mess it up"
 excerpt: "Avoid 3 things, do 3 things, don’t get mad."
-category: "Lifestyle"
+category: "Self-improvement"
+thumb: "20–30"
 date: 2026-10-29
 readMinutes: 10
 takeaways:

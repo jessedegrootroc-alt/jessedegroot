@@ -1,7 +1,8 @@
 ---
 title: "The death of thoughtful creation (& how to get ahead of everyone else)"
 excerpt: "Learn this skill for 2–4 hours a day."
-category: "Craft"
+category: "Entrepreneurship"
+thumb: "Thoughtful"
 date: 2026-10-20
 readMinutes: 9
 takeaways:

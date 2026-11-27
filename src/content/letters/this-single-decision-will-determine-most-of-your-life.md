@@ -1,7 +1,8 @@
 ---
 title: "This single decision will determine most of your life"
 excerpt: "Why indecisiveness is death."
-category: "Mindset"
+category: "Self-improvement"
+thumb: "1 decision"
 date: 2026-10-22
 readMinutes: 5
 takeaways:

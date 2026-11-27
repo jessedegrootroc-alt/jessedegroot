@@ -1,7 +1,8 @@
 ---
 title: "A map to reach the top 1% of designers"
 excerpt: "A comprehensive set of guidelines to maximize your potential (in all domains of design and life)."
-category: "Design thinking"
+category: "Philosophy"
+thumb: "Top 1%"
 date: 2026-11-19
 takeaways:
   - "Why most designers plateau after 2–3 years (and what to do about it)"

@@ -9,7 +9,7 @@ window.__audit = () => {
   const WEIGHTS = [400, 500, 700];
   // colours of the house style (tokens.css) as r,g,b, plus black (hover on the dark button), footer text and the form-message colours
   const COLORS = new Set(["243,239,234", "255,255,255", "26,26,26", "50,50,50", "255,134,74", "207,224,255", "255,231,163", "204,238,229",
-    "255,217,247", "227,220,210", "255,214,195", "246,244,239", "0,0,0", "179,38,30", "31,107,79", "255,180,171"]);
+    "255,217,247", "204,180,230", "227,220,210", "255,214,195", "246,244,239", "0,0,0", "179,38,30", "31,107,79", "255,180,171"]);
   const TARGET = 44;
 
   const out = {};
@@ -145,7 +145,7 @@ window.__type = () => {
       const w = txt.split(/\s+/);
       if (w.length > 2 && w.slice(1).filter((x) => /^[A-Z][a-z]/.test(x) && !/^(I|I’m|Jesse|Groot|Webjoy|Satoshi|Design|Mastery|Course|Playbook|Starter|Kit|Google|Sans|Flex)$/.test(x)).length >= Math.ceil((w.length - 1) * 0.6)) out.titleCase.push(txt.slice(0, 30));
     }
-    if (/^(P|LI|H[1-4]|BLOCKQUOTE)$/.test(tag)) {
+    if (/^(P|LI|H[1-4]|BLOCKQUOTE)$/.test(tag) && !(cs.webkitLineClamp && cs.webkitLineClamp !== "none")) { // clamped teasers end in an ellipsis, not a widow
       const r = document.createRange(); r.selectNodeContents(el);
       const lines = new Map();
       [...r.getClientRects()].filter((q) => q.width > 2).forEach((q) => { const k = Math.round(q.top / 4); lines.set(k, (lines.get(k) || 0) + q.width); });

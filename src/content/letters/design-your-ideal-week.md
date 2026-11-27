@@ -2,6 +2,7 @@
 title: "Design your ideal week"
 excerpt: "Work backwards from the life you want."
 category: "Lifestyle"
+thumb: "Ideal week"
 date: 2026-10-01
 readMinutes: 6
 takeaways:

@@ -1,7 +1,8 @@
 ---
 title: "You have about 36 months to make it"
 excerpt: "Why everyone is racing to get rich."
-category: "Business"
+category: "Philosophy"
+thumb: "36 months"
 date: 2026-11-10
 readMinutes: 8
 takeaways:

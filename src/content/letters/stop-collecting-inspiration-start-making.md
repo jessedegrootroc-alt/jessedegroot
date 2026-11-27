@@ -1,7 +1,8 @@
 ---
 title: "Stop collecting inspiration, start making"
 excerpt: "Your mood board is a hiding place."
-category: "Mindset"
+category: "Mental mastery"
+thumb: "Make it"
 date: 2026-10-06
 readMinutes: 5
 takeaways:

@@ -1,7 +1,8 @@
 ---
 title: "How to build a one-person design business"
 excerpt: "A simple stack for solo designers who want freedom, not a boss."
-category: "Business"
+category: "Entrepreneurship"
+thumb: "One person"
 date: 2026-10-13
 readMinutes: 8
 takeaways:

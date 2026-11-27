@@ -3,8 +3,8 @@ import { getCollection, type CollectionEntry } from "astro:content";
 export type Letter = CollectionEntry<"letters">;
 
 export const AUTHOR = "Jesse de Groot";
-export const AUTHOR_AVATAR_SM = "/assets/avatars/avatar-02-sm.jpg";
-export const AUTHOR_AVATAR = "/assets/avatars/avatar-02.jpg";
+export const AUTHOR_AVATAR_SM = "/assets/jesse/jesse-avatar-160.webp";
+export const AUTHOR_AVATAR = "/assets/jesse/jesse-uitsnede-800.webp";
 
 /** All letters, newest first. Drafts are only included while running `npm run dev`. */
 export async function getLetters(): Promise<Letter[]> {
@@ -28,29 +28,37 @@ export const readLabel = (l: Letter) => `${readMinutes(l)}\u00a0min read`;
 export const formatDateShort = (d: Date) =>
   d.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" });
 
+export const formatDayMonth = (d: Date) =>
+  d.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+
 export const formatDate = (d: Date) =>
   d.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
 
-// Each topic has one pastel and one smiley, used consistently over the whole site (BLOG-STIJL.md 8 and 11).
+// The five themes of the Koe Letter (thedankoe.com): each has one pastel and one smiley, used consistently over the whole site.
 // Smileys 5, 6 and 7 are built the other way round (saturated circle, light face) and are left out of this mapping.
 const TOPICS: Record<string, { tone: string; smiley: number }> = {
-  "design thinking": { tone: "geel", smiley: 3 },
-  business: { tone: "mint", smiley: 9 },
-  mindset: { tone: "blauw", smiley: 2 },
-  craft: { tone: "oranje", smiley: 4 },
+  entrepreneurship: { tone: "mint", smiley: 9 },
   lifestyle: { tone: "roze", smiley: 1 },
+  "mental mastery": { tone: "lila", smiley: 2 },
+  philosophy: { tone: "geel", smiley: 3 },
+  "self-improvement": { tone: "oranje", smiley: 4 },
 };
 const FALLBACK = [
   { tone: "zand", smiley: 8 },
-  { tone: "blauw", smiley: 2 },
+  { tone: "lila", smiley: 2 },
   { tone: "mint", smiley: 9 },
 ];
+
+const FACE: Record<string, string> = { mint: "#4A9A90", roze: "#ED789F", lila: "#693469", geel: "#A57E40", oranje: "#EC756A", zand: "#A57E40", blauw: "#8E92CB" };
+
+/** Thumbnail for a letter: the uploaded image, or the generated one at /thumbs/<slug>.png */
+export const thumbUrl = (l: Letter) => l.data.image || `/thumbs/${l.id}.png`;
 
 /** Pastel (`data-tone`) and smiley file for a category. Unknown categories get a stable pick. */
 export function topicOf(category: string) {
   const known = TOPICS[category.trim().toLowerCase()];
   const pick = known ?? FALLBACK[[...category].reduce((n, c) => n + c.charCodeAt(0), 0) % FALLBACK.length];
-  return { tone: pick.tone, smiley: `/assets/smileys-v2/smiley-v-${pick.smiley}.svg` };
+  return { tone: pick.tone, face: FACE[pick.tone], smiley: `/assets/smileys-v2/smiley-v-${pick.smiley}.svg` };
 }
 
 /** Lower-cased text used by the filter on the letters page. */

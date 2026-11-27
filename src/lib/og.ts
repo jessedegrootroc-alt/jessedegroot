@@ -23,7 +23,7 @@ export interface OgOptions {
   host: string;             // e.g. "webjoy.com"
 }
 
-const PASTEL: Record<string, string> = { blauw: "#CFE0FF", geel: "#FFE7A3", mint: "#CCEEE5", roze: "#FFD9F7", zand: "#E3DCD2", oranje: "#FFD6C3" };
+const PASTEL: Record<string, string> = { blauw: "#CFE0FF", geel: "#FFE7A3", mint: "#CCEEE5", roze: "#FFD9F7", zand: "#E3DCD2", oranje: "#FFD6C3", lila: "#CCB4E6" };
 export const pastel = (tone: string) => PASTEL[tone] ?? PASTEL.zand;
 
 // Share image in the Webjoy house style (BLOG-STIJL.md): cream page, ink text, one pastel label, one smiley cut off by the edge.
@@ -44,7 +44,7 @@ export async function renderOg({ title, label, tone = "#E3DCD2", smiley = 3, hos
       ]),
       h("div", { justifyContent: "space-between", alignItems: "center" }, [
         h("div", { alignItems: "center" }, [
-          h("img", { width: 56, height: 56, borderRadius: 28, marginRight: 16 }, undefined, { src: dataUri("assets/avatars/avatar-02-sm.jpg", "image/jpeg"), width: 56, height: 56 }),
+          h("img", { width: 56, height: 56, borderRadius: 28, marginRight: 16, backgroundColor: "#E3DCD2" }, undefined, { src: dataUri("assets/jesse/jesse-avatar-160.png", "image/png"), width: 56, height: 56 }),
           h("div", { fontSize: 28, fontWeight: 500 }, "Jesse de Groot"),
           h("div", { fontSize: 26, fontWeight: 400, color: "rgba(50,50,50,0.8)", marginLeft: 16 }, `· ${host}`),
         ]),
@@ -62,4 +62,34 @@ export async function renderOg({ title, label, tone = "#E3DCD2", smiley = 3, hos
     ],
   });
   return new Resvg(svg, { fitTo: { mode: "width", value: 1200 } }).render().asPng();
+}
+
+const FACE: Record<string, string> = { blauw: "#8E92CB", geel: "#A57E40", mint: "#4A9A90", roze: "#ED789F", zand: "#A57E40", oranje: "#EC756A", lila: "#693469" };
+export const faceColour = (tone: string) => FACE[tone] ?? FACE.zand;
+
+// A typographic thumbnail (800 × 500) for a letter without its own picture: the theme's pastel, a soft organic shape in the theme's
+// full colour, and a few big words in ink. It is what the card shows until you upload a real image in the CMS.
+export async function renderThumb({ text, tone }: { text: string; tone: string }): Promise<Uint8Array> {
+  const face = faceColour(tone);
+  const blob = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500"><path d="M410 36C566 18 726 112 748 258C770 404 610 486 424 476C238 466 56 420 66 262C76 102 250 54 410 36Z" fill="${face}" fill-opacity="0.22"/></svg>`;
+  const blobUri = `data:image/svg+xml;base64,${Buffer.from(blob).toString("base64")}`;
+  const words = text.trim().split(/\s+/);
+  const size = text.length <= 7 ? 168 : text.length <= 11 ? 128 : 100;
+  const tree = h(
+    "div",
+    { position: "relative", overflow: "hidden", width: 800, height: 500, alignItems: "center", justifyContent: "center", backgroundColor: pastel(tone), fontFamily: "Satoshi", color: "#323232" },
+    [
+      h("img", { position: "absolute", left: 0, top: 0, width: 800, height: 500 }, undefined, { src: blobUri, width: 800, height: 500 }),
+      h("div", { position: "relative", width: 620, justifyContent: "center", textAlign: "center", fontSize: size, fontWeight: 700, lineHeight: 1, letterSpacing: -0.04 * size }, words.join(" ")),
+    ],
+  );
+  const svg = await satori(tree as any, {
+    width: 800,
+    height: 500,
+    fonts: [
+      { name: "Satoshi", data: font(500), weight: 500, style: "normal" },
+      { name: "Satoshi", data: font(700), weight: 700, style: "normal" },
+    ],
+  });
+  return new Resvg(svg, { fitTo: { mode: "width", value: 800 } }).render().asPng();
 }

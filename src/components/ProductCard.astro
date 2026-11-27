@@ -37,22 +37,21 @@ const look = productLook(p);
   ) : (
     <article class={classes} data-reveal data-tone={look.tone}>
       <header class="tile__head">
-        <span class="tile__label">Resource:</span>
         <span class="tile__cat">{p.category}</span>
       </header>
       <div class="tile__main">
-        {p.meta && <p class="tile__meta">{p.meta}</p>}
         <h3 class="card__title tile__title">
-          <a href={href}>{p.title}</a>
+          <a href={href}><span class="clamp">{p.title}</span></a>
         </h3>
+        <p class="tile__excerpt">{p.text}</p>
         <div class="tile__art" aria-hidden="true">
-          <img src={look.smiley} alt="" width="64" height="64" />
+          <img src={look.smiley} alt="" width="72" height="72" />
         </div>
       </div>
       <footer class="tile__foot">
-        <span></span>
+        <p class="tile__meta">{p.meta ?? ""}</p>
         <a class="tile__cta" href={href} tabindex="-1" aria-hidden="true">
-          {p.cta}
+          <span>{p.cta}</span>
           <svg viewBox="0 0 16 8" aria-hidden="true"><path d="M1 4h13M11 1l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
         </a>
       </footer>
