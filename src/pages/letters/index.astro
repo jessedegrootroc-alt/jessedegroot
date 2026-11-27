@@ -33,9 +33,6 @@ const visible = Math.min(9, letters.length);
           {categories.map(([name, count]) => (
             <button class="chip" type="button" data-filter={slugify(name)} data-tone={topicOf(name).tone} aria-pressed="false">{name}<span class="count">{count}</span></button>
           ))}
-          <button class="chip chip--saved" type="button" data-filter="saved" aria-pressed="false">
-            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.5 2h9v12L8 10.5 3.5 14z" stroke="currentColor" fill="none" stroke-width="1.5" stroke-linejoin="round"></path></svg>Saved<span class="count" data-saved-count>0</span>
-          </button>
         </div>
         <label class="filterbar__search">
           <span class="sr-only">Filter letters</span>

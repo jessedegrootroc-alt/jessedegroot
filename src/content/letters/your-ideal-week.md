@@ -1,19 +1,19 @@
 ---
-title: "The 5 fundamentals of visual hierarchy"
-excerpt: "Master these and everything you make gets better."
-category: "Self-improvement"
-thumb: "5 rules"
-date: 2026-10-08
-readMinutes: 7
+title: "Your ideal week"
+excerpt: "Work backwards from the life you want."
+category: "Lifestyle"
+thumb: "Ideal week"
+date: 2026-10-01
+readMinutes: 6
 takeaways:
-  - "Why this matters for designers"
+  - "Why this matters to you"
   - "The core idea in one sentence"
   - "How to apply it this week"
 draft: false
 ---
 <!-- PLACEHOLDER: replace everything inside .prose with your letter. Every <h2> shows up automatically in "On this page". -->
 
-Master these and everything you make gets better.
+Work backwards from the life you want.
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Eros eu volutpat dolor eu ullamcorper. Donec ultricies vel libero sodales, ut feugiat lorem vehicula.
 

@@ -1,5 +1,6 @@
 ---
-import { productLook, type Product } from "../lib/products";
+import { productLook, productThumb, type Product } from "../lib/products";
+import { faceColour } from "../lib/og";
 
 interface Props {
   product: Product;
@@ -12,6 +13,7 @@ const classes = ["card", featured ? "card--featured" : "tile", variant === "side
   .join(" ");
 const href = p.action === "form" ? `/resources/#${p.id}` : p.href;
 const look = productLook(p);
+const thumb = productThumb(p);
 ---
 
 {
@@ -30,26 +32,25 @@ const look = productLook(p);
         <p class="card__text">{p.text}</p>
         <a class="btn" href={href}>{p.cta}</a>
       </div>
-      <a class="card__cover" href={href} tabindex="-1" aria-hidden="true">
-        <img src={look.smiley} alt="" width="224" height="224" />
+      <a class="card__cover card__cover--thumb" href={href} tabindex="-1" aria-hidden="true">
+        <img src={thumb} alt="" width="800" height="500" loading="lazy" />
       </a>
     </article>
   ) : (
-    <article class={classes} data-reveal data-tone={look.tone}>
+    <article class:list={[classes, "tile--post", "tile--product"]} data-reveal data-tone={look.tone} style={`--face:${faceColour(look.tone)}`}>
       <header class="tile__head">
-        <span class="tile__cat">{p.category}</span>
+        <span class="tile__cat"><i class="tile__dot" aria-hidden="true" />{p.category}</span>
       </header>
       <div class="tile__main">
         <h3 class="card__title tile__title">
           <a href={href}><span class="clamp">{p.title}</span></a>
         </h3>
-        <p class="tile__excerpt">{p.text}</p>
-        <div class="tile__art" aria-hidden="true">
-          <img src={look.smiley} alt="" width="72" height="72" />
-        </div>
+      </div>
+      <div class="tile__thumb" aria-hidden="true">
+        <img src={thumb} alt="" width="800" height="500" loading="lazy" />
       </div>
       <footer class="tile__foot">
-        <p class="tile__meta">{p.meta ?? ""}</p>
+        {p.meta && <p class="tile__date">{p.meta}</p>}
         <a class="tile__cta" href={href} tabindex="-1" aria-hidden="true">
           <span>{p.cta}</span>
           <svg viewBox="0 0 16 8" aria-hidden="true"><path d="M1 4h13M11 1l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>

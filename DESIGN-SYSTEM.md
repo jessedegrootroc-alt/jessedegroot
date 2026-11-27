@@ -39,8 +39,8 @@ alleen kleur, letter, vorm, knoppen, beweging en smileys zijn van de huisstijl. 
 |---|---|
 | Kop | Boven de vouw doorzichtig en breed. Na 24px scrollen een witte balk (`rgba(255,255,255,.94)`, rand `--rand`, blur 12) die krimpt naar 1040px. Links hebben een smiley die opengroeit bij aanwijzen. |
 | Letterkaart | Wit, rand `--lijn`, 25,6px. Kop met "Letter:", een stip in de kleur van het thema (rand in de volle kleur van de smiley) en het thema; gecentreerd de leestijd en de titel; daaronder een thumbnail die onder de voet wegvalt; voet met datum en de zwarte pil "Read letter". Hover: titel onderstreept en de thumbnail zoomt zacht in. Geen smiley op deze kaart. |
-| Resourcekaart | Dezelfde opbouw als de oude tegel: kop, tekst met een smiley rechts, voet met knop. |
-| Uitgelichte kaart | Wit, 38,4px, tekst bovenaan, daaronder de thumbnail van de letter over de volle breedte. |
+| Resourcekaart | Dezelfde opbouw als de letterkaart: kop met stip en categorie, gecentreerde titel, thumbnail, en een voet waarin de zwarte pil de volle breedte krijgt (met de knoptekst, ook op een telefoon). Geen bladwijzer, geen beschrijving: die staat op de resources-pagina. |
+| Uitgelichte kaart | Wit, 38,4px, tekst bovenaan, daaronder de thumbnail van de letter of het product over de volle breedte. |
 | Chips | De witte pil met rand `--rand`. Een onderwerp-chip heeft de pastel van zijn smiley. Gekozen = dezelfde vulling met een rand van 2px: in de volle kleur van het gezicht van die smiley (bij een neutrale chip in inkt). Nooit zwart. |
 | Paneel | `.band`: donker, 38,4px, één zin, één knop, één smiley op 20%. |
 | Nieuwsbriefblok in een letter | Pastelblauw paneel met een wit veld. |
@@ -92,6 +92,6 @@ Controleer op 375, 768 en 1280 breed.
 
 ## Thumbnails
 
-Elke letter heeft een thumbnail (8:5). Heb je in het CMS bij *Thumbnail image* een eigen afbeelding gekozen, dan wordt die gebruikt op de kaart, op de uitgelichte kaart en bovenaan de letter.
-Zonder afbeelding maakt de build er zelf een (`/thumbs/<letter>.png`, `src/lib/og.ts`): de pastel van het thema, een zachte vorm in de volle kleur van het thema en een paar grote woorden in inkt.
+Elke letter en elk product heeft een thumbnail (8:5). Heb je in het CMS bij *Thumbnail image* een eigen afbeelding gekozen, dan wordt die gebruikt op de kaart, op de uitgelichte kaart en bovenaan de letter.
+Zonder afbeelding maakt de build er zelf een (`/thumbs/<letter>.png` en `/thumbs/products/<id>.png`, `src/lib/og.ts`): de pastel van het thema, een zachte vorm in de volle kleur van het thema en een paar grote woorden in inkt.
 Die woorden zet je in het CMS bij *Thumbnail text* (bijvoorbeeld "Top 1%" of "36 months"); leeg = de eerste twee woorden van de titel.

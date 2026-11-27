@@ -55,7 +55,7 @@ Je kunt er zo veel plaatsen als je wilt; elk formulier werkt apart. Wie zich ins
   "Copy link" kopieert altijd het schone adres van de letter.
 * **RSS-feed:** `/rss.xml` bevat elke letter volledig, met volledige (https) links en afbeeldingen en een afbeelding per letter.
   Koppel die in je e-mailtool (MailerLite, Kit, Mailchimp, Brevo: "RSS-campagne") en elke nieuwe letter wordt automatisch als nieuwsbrief klaargezet.
-* **Sitemap en robots.txt** worden vanzelf gemaakt. `/saved/` en `/admin/` staan er bewust niet in.
+* **Sitemap en robots.txt** worden vanzelf gemaakt. `/admin/` en `/email/` staan er bewust niet in.
 
 ### Afbeeldingen en grafieken in een letter
 
@@ -64,11 +64,6 @@ optioneel de **titel**: die wordt het bijschrift onder de afbeelding. De site vo
 
 Voor een goede weergave in de e-mail: gebruik **PNG of JPG** (geen SVG), maak de afbeelding ongeveer 1600 px breed en houd hem onder 200 KB.
 Veel e-mailprogramma's tonen afbeeldingen pas na toestemming, dus zet de kern van een grafiek ook in de tekst.
-
-### Opgeslagen letters
-
-De bladwijzer op elke kaart bewaart een letter **in de browser van de bezoeker** (geen account, geen e-mail). Alles staat op `/saved/` en de teller staat in het menu.
-Het blijft op dat apparaat; een ander toestel of gewiste browserdata betekent een lege lijst. Synchroniseren tussen apparaten kan later via de e-mailtool.
 
 ## Nieuwsbrief en e-mail
 
@@ -84,6 +79,7 @@ Op je eigen computer werkt het zonder sleutels in testmodus (adressen komen in `
 
 In het CMS: **Courses & products**. Het eerste product is de grote kaart op de homepage. Je past titel, tekst, knop, link
 en cover aan. Bij *Button type = form* krijg je een e-mailveld in plaats van een knop (zoals de Starter Kit).
+Wil je een product niet laten zien? Zet **Hide on the site** aan: het blijft bewaard, maar staat nergens meer op de site. Er staan er nu drie zichtbaar (cursus, premium guides en starter kit); de andere drie zijn verborgen.
 De pagina's **Courses**, **About**, **Purpose** en de juridische pagina's bewerk je als bestand in `src/pages/`.
 
 ## Online zetten

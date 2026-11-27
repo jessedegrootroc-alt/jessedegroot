@@ -2,7 +2,7 @@
 // "Newsletter form" inserts an email form inside a letter, wherever you place your cursor.
 
 const NEWSLETTER_DEFAULT_HEADING = "Get 2 free letters a week";
-const NEWSLETTER_DEFAULT_TEXT = "Join 196,000+ designers reading about design, the internet and the future.";
+const NEWSLETTER_DEFAULT_TEXT = "Practical ideas on personal growth, clear thinking and a life you enjoy.";
 const attr = (s) => String(s || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const unattr = (s) => String(s || "").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
 

@@ -6,7 +6,7 @@ thumb: "Genius"
 date: 2026-10-27
 readMinutes: 11
 takeaways:
-  - "Why this matters for designers"
+  - "Why this matters to you"
   - "The core idea in one sentence"
   - "How to apply it this week"
 draft: false

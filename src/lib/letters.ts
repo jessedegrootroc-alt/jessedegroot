@@ -51,8 +51,12 @@ const FALLBACK = [
 
 const FACE: Record<string, string> = { mint: "#4A9A90", roze: "#ED789F", lila: "#693469", geel: "#A57E40", oranje: "#EC756A", zand: "#A57E40", blauw: "#8E92CB" };
 
+// Short fingerprint of the thumbnail's words and colour: the address changes when they change, so browsers never show an old thumbnail.
+export const fingerprint = (s: string) => { let h = 5381; for (const c of s) h = ((h * 33) ^ c.charCodeAt(0)) >>> 0; return h.toString(36); };
+export const thumbWords = (l: Letter) => l.data.thumb || l.data.title.split(/\s+/).slice(0, 2).join(" ");
+
 /** Thumbnail for a letter: the uploaded image, or the generated one at /thumbs/<slug>.png */
-export const thumbUrl = (l: Letter) => l.data.image || `/thumbs/${l.id}.png`;
+export const thumbUrl = (l: Letter) => l.data.image || `/thumbs/${l.id}.png?v=${fingerprint(thumbWords(l) + topicOf(l.data.category).tone)}`;
 
 /** Pastel (`data-tone`) and smiley file for a category. Unknown categories get a stable pick. */
 export function topicOf(category: string) {

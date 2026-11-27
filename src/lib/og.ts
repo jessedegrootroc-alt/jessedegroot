@@ -17,7 +17,7 @@ const h = (type: string, style: Record<string, any>, children?: any, extra: Reco
 
 export interface OgOptions {
   title: string;
-  label: string;            // e.g. "Design thinking"
+  label: string;            // e.g. "Philosophy"
   tone?: string;            // pastel behind the label, e.g. "#FFE7A3"
   smiley?: number;          // 1–9, see public/assets/smileys-v2
   host: string;             // e.g. "webjoy.com"

@@ -1,19 +1,19 @@
 ---
-title: "Pricing your design work without guilt"
-excerpt: "Charge for the outcome, not the hours."
-category: "Entrepreneurship"
-thumb: "Price it"
-date: 2026-09-24
-readMinutes: 9
+title: "The 5 fundamentals of staying focused"
+excerpt: "Master these and everything you do gets better."
+category: "Self-improvement"
+thumb: "5 rules"
+date: 2026-10-08
+readMinutes: 7
 takeaways:
-  - "Why this matters for designers"
+  - "Why this matters to you"
   - "The core idea in one sentence"
   - "How to apply it this week"
 draft: false
 ---
 <!-- PLACEHOLDER: replace everything inside .prose with your letter. Every <h2> shows up automatically in "On this page". -->
 
-Charge for the outcome, not the hours.
+Master these and everything you do gets better.
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Eros eu volutpat dolor eu ullamcorper. Donec ultricies vel libero sodales, ut feugiat lorem vehicula.
 

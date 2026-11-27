@@ -13,7 +13,7 @@ export default defineConfig({
   devToolbar: { enabled: false },
   integrations: [
     // Personal and system pages stay out of the sitemap.
-    sitemap({ filter: (page) => !/\/(saved|admin|email)\/?$/.test(page) && !page.includes("/404") }),
+    sitemap({ filter: (page) => !/\/(admin|email)\/?$/.test(page) && !page.includes("/404") }),
   ],
   // Images in letters become <figure> with a caption, real dimensions and lazy loading.
   markdown: { rehypePlugins: [rehypeFigures] },

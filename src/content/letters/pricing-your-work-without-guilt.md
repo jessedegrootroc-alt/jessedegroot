@@ -1,19 +1,19 @@
 ---
-title: "Design your ideal week"
-excerpt: "Work backwards from the life you want."
-category: "Lifestyle"
-thumb: "Ideal week"
-date: 2026-10-01
-readMinutes: 6
+title: "Pricing your work without guilt"
+excerpt: "Charge for the outcome, not the hours."
+category: "Entrepreneurship"
+thumb: "Price it"
+date: 2026-09-24
+readMinutes: 9
 takeaways:
-  - "Why this matters for designers"
+  - "Why this matters to you"
   - "The core idea in one sentence"
   - "How to apply it this week"
 draft: false
 ---
 <!-- PLACEHOLDER: replace everything inside .prose with your letter. Every <h2> shows up automatically in "On this page". -->
 
-Work backwards from the life you want.
+Charge for the outcome, not the hours.
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Eros eu volutpat dolor eu ullamcorper. Donec ultricies vel libero sodales, ut feugiat lorem vehicula.
 

@@ -94,7 +94,7 @@ window.__audit = () => {
     }
 
     // sub-pixel sizes on controls with a fixed height (text blocks follow the guide's ratios and may be fractional)
-    if (el.matches(".btn, .chip, input, .pillbtn, .bookmark, .topic, .nav a, .tile__cta")) {
+    if (el.matches(".btn, .chip, input, .pillbtn, .topic, .nav a, .tile__cta")) {
       const r = el.getBoundingClientRect();
       if (Math.abs(r.height - Math.round(r.height)) > 0.01) add("SUBPIXEL height", r.height.toFixed(2), el);
     }

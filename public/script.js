@@ -14,7 +14,6 @@
     get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch { return d; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode: ignore */ } },
   };
-  const saved = new Set(store.get("wj:saved", []));
   const read = new Set(store.get("wj:read", []));
 
   /* ------------------------------------------------------------------ toast */
@@ -278,44 +277,8 @@
     }
   }
 
-  /* ------------------------------------------------------------------ saved + read state */
-  const bookmarkIcon = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2h9v12L8 10.5 3.5 14z" stroke="currentColor" fill="none" stroke-width="1.5" stroke-linejoin="round"/></svg>';
-  $$(".card[data-slug]").forEach((card) => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "bookmark";
-    b.innerHTML = bookmarkIcon;
-    card.append(b);
-    card.classList.toggle("is-read", read.has(card.dataset.slug));
-  });
-
-  function paintSaves() {
-    $$(".bookmark").forEach((b) => {
-      const on = saved.has(b.closest(".card").dataset.slug);
-      b.setAttribute("aria-pressed", String(on));
-      b.setAttribute("aria-label", on ? "Remove from saved" : "Save for later");
-    });
-    const slug = document.body.dataset.slug;
-    $$("[data-save]").forEach((b) => {
-      const on = saved.has(slug);
-      b.setAttribute("aria-pressed", String(on));
-      const label = $("span", b);
-      if (label) label.textContent = on ? "Saved" : "Save for later";
-    });
-    $$("[data-saved-count]").forEach((c) => {
-      c.textContent = saved.size;
-      if (c.hasAttribute("data-hide-zero")) c.hidden = saved.size === 0;
-    });
-  }
-  function toggleSave(slug) {
-    const on = !saved.has(slug);
-    if (on) saved.add(slug); else saved.delete(slug);
-    store.set("wj:saved", [...saved]);
-    paintSaves();
-    document.dispatchEvent(new Event("wj:change"));
-    toast(on ? "Saved for later" : "Removed from saved", { label: "Undo", fn: () => toggleSave(slug) });
-  }
-  paintSaves();
+  /* ------------------------------------------------------------------ read state: letters you have opened get a "Read" mark */
+  $$(".card[data-slug]").forEach((card) => card.classList.toggle("is-read", read.has(card.dataset.slug)));
 
   // Phones and tablets: offer the system share sheet (WhatsApp, Messages, AirDrop, Mail…)
   if (navigator.share) {
@@ -325,10 +288,6 @@
     });
   }
   document.addEventListener("click", (e) => {
-    const bm = e.target.closest(".bookmark");
-    if (bm) { e.preventDefault(); toggleSave(bm.closest(".card").dataset.slug); return; }
-    const sv = e.target.closest("[data-save]");
-    if (sv) { toggleSave(document.body.dataset.slug); return; }
     const cp = e.target.closest("[data-copy]");
     // Always the clean address of the page: no #section, no ?filters
     if (cp) copy(location.origin + location.pathname).then((ok) => toast(ok ? "Link copied" : "Couldn’t copy the link"));
@@ -351,7 +310,6 @@
     const params = new URLSearchParams(location.search);
     const state = { cat: params.get("cat") || "all", q: (params.get("q") || "").trim(), expanded: false };
     if (!chips.some((c) => c.dataset.filter === state.cat)) state.cat = "all";
-    if (grid.dataset.preset) state.cat = grid.dataset.preset; // e.g. the Saved page always shows saved letters
     if (qInput) qInput.value = state.q;
 
     const render = (animate) => {
@@ -360,7 +318,7 @@
       let matching = 0, shown = 0;
       const fresh = [];
       cards.forEach((c) => {
-        const okCat = state.cat === "all" || (state.cat === "saved" ? saved.has(c.dataset.slug) : c.dataset.cat === state.cat);
+        const okCat = state.cat === "all" || c.dataset.cat === state.cat;
         const hay = c.dataset.search || "";
         const match = okCat && terms.every((w) => has(hay, w));
         if (match) matching++;
@@ -378,9 +336,7 @@
         empty.hidden = matching > 0;
         const t = $("[data-empty-text]", empty);
         if (t && matching === 0) {
-          t.textContent = state.cat === "saved" && !terms.length
-            ? "You haven’t saved any letters yet. Tap the bookmark on a card to save it for later."
-            : "No letters match your filters. Try a different word or topic.";
+          t.textContent = "No letters match your filters. Try a different word or topic.";
         }
       }
       if (countEl) countEl.textContent = `Showing ${shown} of ${matching} letter${matching === 1 ? "" : "s"}`;

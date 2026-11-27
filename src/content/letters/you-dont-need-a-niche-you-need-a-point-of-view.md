@@ -1,6 +1,6 @@
 ---
 title: "You don’t need a niche, you need a point of view"
-excerpt: "If you’re a designer, creator, freelancer, or anyone else who is trying to “make it” doing something meaningful, you’re probably…"
+excerpt: "If you’re a writer, creator, freelancer, or anyone else who is trying to “make it” doing something meaningful, you’re probably…"
 category: "Entrepreneurship"
 thumb: "No niche"
 date: 2026-11-17
@@ -10,7 +10,7 @@ takeaways:
   - "A 4-step way to find yours and turn it into paid work"
 draft: false
 ---
-If you’re a designer, creator, freelancer, or anyone else who is trying to “make it” doing something meaningful, you’ve probably heard the advice a hundred times: *pick a niche*. Brand identities for coffee shops. Landing pages for SaaS. Social templates for coaches.
+If you’re a writer, creator, freelancer, or anyone else who is trying to “make it” doing something meaningful, you’ve probably heard the advice a hundred times: *pick a niche*. Fitness for busy dads. Productivity for students. Budgeting for freelancers.
 
 It sounds smart. It’s also the reason so many talented people feel stuck, bored and interchangeable within a year.
 
@@ -27,7 +27,7 @@ What can’t be copied is how you *see*. The way you think about problems, the t
 It’s a belief about how your craft should be done, and a clear enemy. Not a person, an idea. Some examples:
 
 - “Most brands don’t need more content, they need fewer, better decisions.”
-- “Good design is mostly subtraction.”
+- “Most advice makes your life more complicated. Good advice makes it simpler.”
 - “A portfolio should show how you think, not just how things look.”
 
 Notice that none of these mention an industry. Yet each one attracts a specific kind of client, student or reader, and repels the rest. That’s the point.
@@ -43,10 +43,10 @@ Notice that none of these mention an industry. Yet each one attracts a specific 
 
 ## Turn it into work people pay for
 
-Once you have a point of view, positioning becomes easy. You stop pitching “I’m a designer who does X for Y” and start saying “I help people who believe Z get there faster.”
+Once you have a point of view, positioning becomes easy. You stop pitching “I’m a coach who does X for Y” and start saying “I help people who believe Z get there faster.”
 
 Your portfolio becomes evidence of that belief. Your pricing reflects the outcome, not the hours. And your audience grows, because people share ideas, not services.
 
 ## The takeaway
 
-Don’t spend another month agonising over a niche. Spend a week finding the one thing you believe about design that most people in your field would disagree with. Build everything around that.
+Don’t spend another month agonising over a niche. Spend a week finding the one thing you believe about your field that most people in it would disagree with. Build everything around that.

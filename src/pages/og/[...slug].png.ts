@@ -23,6 +23,6 @@ export const GET: APIRoute = async ({ props, site }) => {
         smiley: Number(topicOf(letter.data.category).smiley.match(/(\d+)\.svg$/)?.[1] ?? 3),
         host,
       })
-    : await renderOg({ title: SITE_TAGLINE, label: "Free letters about design", tone: pastel("geel"), smiley: 3, host });
-  return new Response(png, { headers: { "Content-Type": "image/png", "Cache-Control": "public, max-age=31536000, immutable" } });
+    : await renderOg({ title: SITE_TAGLINE, label: "Free letters about personal growth", tone: pastel("geel"), smiley: 3, host });
+  return new Response(png, { headers: { "Content-Type": "image/png", "Cache-Control": "public, max-age=300" } });
 };

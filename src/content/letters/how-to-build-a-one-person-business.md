@@ -1,19 +1,19 @@
 ---
-title: "How to build a one-person design business"
-excerpt: "A simple stack for solo designers who want freedom, not a boss."
+title: "How to build a one-person business"
+excerpt: "A simple stack for solo founders who want freedom, not a boss."
 category: "Entrepreneurship"
 thumb: "One person"
 date: 2026-10-13
 readMinutes: 8
 takeaways:
-  - "Why this matters for designers"
+  - "Why this matters to you"
   - "The core idea in one sentence"
   - "How to apply it this week"
 draft: false
 ---
 <!-- PLACEHOLDER: replace everything inside .prose with your letter. Every <h2> shows up automatically in "On this page". -->
 
-A simple stack for solo designers who want freedom, not a boss.
+A simple stack for solo founders who want freedom, not a boss.
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Eros eu volutpat dolor eu ullamcorper. Donec ultricies vel libero sodales, ut feugiat lorem vehicula.
 

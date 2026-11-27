@@ -5,7 +5,7 @@ interface Props {
   title: string;
   description: string;
   /** Which nav item is highlighted */
-  active?: "letters" | "courses" | "resources" | "about" | "saved";
+  active?: "letters" | "courses" | "resources" | "about";
   noindex?: boolean;
   /** Extra attributes for <body>, e.g. data-slug on letter pages */
   bodyAttrs?: Record<string, string | number>;
@@ -30,14 +30,13 @@ const nav = [
   ["courses", "/courses/", "Courses"],
   ["resources", "/resources/", "Resources"],
   ["about", "/about/", "About"],
-  ["saved", "/saved/", "Saved"],
 ] as const;
 
 const socials = [
   ["Instagram", "instagram"],
   ["Facebook", "facebook"],
   ["LinkedIn", "linkedin"],
-  ["Twitter", "twitter"],
+  ["X", "x"],
   ["TikTok", "tiktok"],
   ["YouTube", "youtube"],
 ];
@@ -99,7 +98,6 @@ const socials = [
           {nav.map(([key, href, label]) => (
             <a href={href} aria-current={active === key ? "page" : undefined}>
               {label}
-              {key === "saved" && <span class="nav__count" data-saved-count data-hide-zero hidden>0</span>}
             </a>
           ))}
         </nav>
@@ -122,7 +120,7 @@ const socials = [
             <img src="/assets/logo/webjoy-logo-wit.svg" alt="Webjoy" width="320" height="93" />
             <p class="footer__tag">Think more. Learn more. Grow more.</p>
             <p class="footer__text">
-              I write about personal growth, lifestyle design and one-person businesses to give you a unique, digestible way of
+              I write about personal growth, lifestyle and one-person businesses to give you a unique, digestible way of
               improving your life.
             </p>
             <div class="footer__socials">

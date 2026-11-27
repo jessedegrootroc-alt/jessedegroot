@@ -6,7 +6,7 @@ thumb: "Be a loser"
 date: 2026-10-15
 readMinutes: 6
 takeaways:
-  - "Why this matters for designers"
+  - "Why this matters to you"
   - "The core idea in one sentence"
   - "How to apply it this week"
 draft: false

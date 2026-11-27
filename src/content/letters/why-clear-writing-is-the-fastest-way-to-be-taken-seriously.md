@@ -1,19 +1,19 @@
 ---
-title: "Why typography is the fastest way to look professional"
-excerpt: "Two fonts, one scale, zero excuses."
+title: "Why clear writing is the fastest way to be taken seriously"
+excerpt: "Short sentences, one idea at a time, zero excuses."
 category: "Self-improvement"
-thumb: "Type"
+thumb: "Clear writing"
 date: 2026-09-29
 readMinutes: 7
 takeaways:
-  - "Why this matters for designers"
+  - "Why this matters to you"
   - "The core idea in one sentence"
   - "How to apply it this week"
 draft: false
 ---
 <!-- PLACEHOLDER: replace everything inside .prose with your letter. Every <h2> shows up automatically in "On this page". -->
 
-Two fonts, one scale, zero excuses.
+Short sentences, one idea at a time, zero excuses.
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Eros eu volutpat dolor eu ullamcorper. Donec ultricies vel libero sodales, ut feugiat lorem vehicula.
 

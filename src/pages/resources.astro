@@ -1,7 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import SubscribeForm from "../components/SubscribeForm.astro";
-import { productLook, products } from "../lib/products";
+import { productLook, productThumb, products } from "../lib/products";
 ---
 
 <Layout
@@ -13,7 +13,7 @@ import { productLook, products } from "../lib/products";
     <div class="container">
       <p class="hero__eyebrow">Resources</p>
       <h1>Tools to help you grow.</h1>
-      <p class="page-hero__lead">Courses, guides and tools to help you become future-proof and design a creative life.</p>
+      <p class="page-hero__lead">Courses, guides and tools to help you become future-proof and build a creative life.</p>
       <div class="actions"><a class="btn" href="/courses/">Join the course</a><a class="btn btn--light" href="/letters/">Read the letters</a></div>
     </div>
   </section>
@@ -21,7 +21,7 @@ import { productLook, products } from "../lib/products";
     <div class="container">
       {products.map((p) => (
         <section class="split" id={p.id} data-reveal>
-          <div class="split__media" data-tone={productLook(p).tone}><img src={productLook(p).smiley} alt="" aria-hidden="true" loading="lazy" width="320" height="320" /></div>
+          <div class="split__media split__media--thumb" data-tone={productLook(p).tone}><img src={productThumb(p)} alt="" aria-hidden="true" loading="lazy" width="800" height="500" /></div>
           <div class="split__body">
             <p class="section__eyebrow">{p.category}</p>
             <h2>{p.title}</h2>

@@ -40,7 +40,7 @@ const imagePath = `/og/letters/${letter.id}.png`;
 const enc = encodeURIComponent;
 const shareLinks = [
   { name: "LinkedIn", icon: "linkedin", href: `https://www.linkedin.com/sharing/share-offsite/?url=${enc(pageUrl)}` },
-  { name: "X", icon: "twitter", href: `https://twitter.com/intent/tweet?text=${enc(title)}&url=${enc(pageUrl)}` },
+  { name: "X", icon: "x", href: `https://x.com/intent/post?text=${enc(title)}&url=${enc(pageUrl)}` },
   { name: "WhatsApp", icon: "whatsapp", href: `https://wa.me/?text=${enc(`${title} ${pageUrl}`)}` },
   { name: "email", icon: "mail", href: `mailto:?subject=${enc(title)}&body=${enc(`${title}\n${pageUrl}`)}` },
 ];
@@ -56,7 +56,6 @@ const structuredData = {
   mainEntityOfPage: pageUrl,
 };
 
-const bookmark = `<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.5 2h9v12L8 10.5 3.5 14z" stroke="currentColor" fill="none" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
 const link = `<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M6.5 9.5l3-3M7 4.5l.8-.8a2.5 2.5 0 013.5 3.5l-.8.8M9 11.5l-.8.8a2.5 2.5 0 01-3.5-3.5l.8-.8" stroke="currentColor" fill="none" stroke-width="1.5" stroke-linecap="round"/></svg>`;
 ---
 
@@ -87,7 +86,6 @@ const link = `<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"
           <span>{readLabel(letter)}</span>
         </div>
         <div class="article-actions">
-          <button class="pillbtn" type="button" data-save aria-pressed="false"><Fragment set:html={bookmark} /><span>Save for later</span></button>
           <button class="pillbtn" type="button" data-copy><Fragment set:html={link} /><span>Copy link</span></button>
         </div>
       </div>
@@ -118,9 +116,8 @@ const link = `<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"
 
         <div class="end">
           <h2 class="end__title">That’s the end of this letter</h2>
-          <p class="end__sub">Enjoyed it? Save it for later or share it with a designer friend.</p>
+          <p class="end__sub">Enjoyed it? Share it with someone who could use it.</p>
           <div class="end__actions">
-            <button class="pillbtn pillbtn--light" type="button" data-save aria-pressed="false"><Fragment set:html={bookmark} /><span>Save for later</span></button>
             <button class="pillbtn pillbtn--light" type="button" data-copy><Fragment set:html={link} /><span>Copy link</span></button>
             <button class="pillbtn" type="button" data-native-share hidden><span>Share…</span></button>
             {shareLinks.map((l) => (
@@ -133,7 +130,7 @@ const link = `<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"
             <img src={AUTHOR_AVATAR_SM} alt="" width="72" height="72" />
             <div>
               <h3>Written by {AUTHOR}</h3>
-              <p>Designer, teacher and writer obsessed with craft, the internet, and the future. <a href="/about/" class="link-arrow">More about me</a></p>
+              <p>Writer and teacher. I help people grow: think clearer and build a life they enjoy. <a href="/about/" class="link-arrow">More about me</a></p>
             </div>
           </div>
           <nav class="pager" aria-label="More letters">

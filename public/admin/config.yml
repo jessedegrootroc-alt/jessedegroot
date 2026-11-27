@@ -73,6 +73,7 @@ collections:
             hint: "The first product is the big featured one on the home page."
             fields:
               - { label: ID (used in links, no spaces), name: id, widget: string }
+              - { label: Hide on the site, name: hidden, widget: boolean, default: false, hint: "Switch on to remove it from the site without deleting it. Keep three or four visible for a tidy layout." }
               - { label: Category label, name: category, widget: string }
               - { label: Badge (e.g. Enroll now), name: tag, widget: string, required: false }
               - { label: Small extra label (e.g. Self-paced), name: meta, widget: string, required: false }
@@ -86,6 +87,8 @@ collections:
                 field: { label: Bullet, name: bullet, widget: string }
               - { label: Button text, name: cta, widget: string }
               - { label: Button link, name: href, widget: string, hint: "e.g. /courses/ or https://checkout.example.com" }
-              - { label: Colour and smiley, name: cover, widget: select, options: ["featured-diamond", "bag", "diamond", "oval"], hint: "Picks the pastel and the smiley on the card" }
+              - { label: Thumbnail image, name: image, widget: image, required: false, hint: "Optional. Your own picture for the card (landscape, about 1600 x 1000). Leave empty to use the generated thumbnail." }
+              - { label: Thumbnail text, name: thumb, widget: string, required: false, hint: "The few words on the generated thumbnail, e.g. 'Playbook'. Only used when there is no thumbnail image." }
+              - { label: Colour and smiley, name: cover, widget: select, options: ["featured-diamond", "bag", "diamond", "oval"], hint: "Picks the colour of the thumbnail and the card" }
               - { label: Button type, name: action, widget: select, options: ["link", "form"], default: "link", hint: "'form' shows an email box instead of a button" }
               - { label: Success message (form only), name: formSuccess, widget: string, required: false }

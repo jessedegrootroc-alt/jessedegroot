@@ -146,7 +146,7 @@ op de aanduiding van die tool.
 
 ## Wat dit niet doet
 
-- Geen account of inlog voor lezers. "Save for later" blijft in de browser van de bezoeker. Een "mail me mijn leeslijst"-knop of synchronisatie kan later.
+- Geen account of inlog voor lezers.
 - Geen statistieken. Wil je bezoekersaantallen zonder cookiebanner? Dan is een privacyvriendelijke tool als Plausible of Fathom een logische volgende stap.
 - De koppelingen met MailerLite en Buttondown zijn gebouwd naar hun documentatie en met een nagebootste (mock) server getest.
   Ze zijn **niet** getest met een echt account; doe dat met hoofdstuk 9 voordat je live gaat.
