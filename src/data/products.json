@@ -1,7 +1,27 @@
 {
   "items": [
     {
+      "id": "webdesign",
+      "category": "Web design service",
+      "tag": "Book a call",
+      "meta": "Live in 21 days",
+      "title": "Brand & website, built for you",
+      "text": "I design brands, websites and webshops for agencies, consultants and experts. Two feedback rounds and live in 21 days, or three months of maintenance free.",
+      "bullets": [
+        "Positioning, brand identity and website in one project",
+        "Copy written for you, in your own words",
+        "Live in 21 days with two feedback rounds"
+      ],
+      "cta": "See the service",
+      "href": "/webdesign/",
+      "cover": "featured-diamond",
+      "action": "link",
+      "thumb": "Webdesign",
+      "image": "/webdesign/assets/cases/yourhome.webp"
+    },
+    {
       "id": "course",
+      "hidden": true,
       "category": "Flagship course",
       "tag": "Enroll now",
       "meta": "Self-paced",

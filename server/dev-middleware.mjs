@@ -17,6 +17,14 @@ export function subscribeDevApi() {
   let mode = "development";
   const attach = (server) => {
     const env = { ...loadEnv(mode, process.cwd(), ""), ...process.env, NODE_ENV: "development" };
+    // The landing page /webdesign/ is a ready-made page in public/webdesign/. Online (Netlify, astro preview) a folder
+    // answers with its index.html by itself; the dev server doesn't, so do it here.
+    server.middlewares.use((req, res, next) => {
+      const [path, query = ""] = (req.url || "").split("?");
+      if (path === "/webdesign") { res.statusCode = 302; res.setHeader("Location", "/webdesign/" + (query ? "?" + query : "")); return res.end(); }
+      if (path === "/webdesign/") req.url = "/webdesign/index.html" + (query ? "?" + query : "");
+      next();
+    });
     server.middlewares.use("/api/subscribe", async (req, res) => {
       const response = await handleSubscribe(toRequest(req), env);
       res.statusCode = response.status;

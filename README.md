@@ -79,7 +79,8 @@ Op je eigen computer werkt het zonder sleutels in testmodus (adressen komen in `
 
 In het CMS: **Courses & products**. Het eerste product is de grote kaart op de homepage. Je past titel, tekst, knop, link
 en cover aan. Bij *Button type = form* krijg je een e-mailveld in plaats van een knop (zoals de Starter Kit).
-Wil je een product niet laten zien? Zet **Hide on the site** aan: het blijft bewaard, maar staat nergens meer op de site. Er staan er nu drie zichtbaar (cursus, premium guides en starter kit); de andere drie zijn verborgen.
+Wil je een product niet laten zien? Zet **Hide on the site** aan: het blijft bewaard, maar staat nergens meer op de site. Er staan er nu drie zichtbaar (webdesign-dienst, premium guides en starter kit); de andere zijn verborgen, waaronder de Growth Course.
+De grote kaart verwijst naar de landingspagina `/webdesign/`. Die staat los van de rest van de site in `public/webdesign/` (een kant-en-klare React-pagina met een eigen `v2.css`, de teksten staan in `app/routes-*.js`) en wordt dus niet door het CMS beheerd. Ze komt uit `webjoy-homepagina.zip`. Het formulier daarop verstuurt via FormSubmit naar jesse@webjoy.studio.
 De pagina's **Courses**, **About**, **Purpose** en de juridische pagina's bewerk je als bestand in `src/pages/`.
 
 ## Online zetten
@@ -124,6 +125,7 @@ public/tokens.css          kleuren, vormen en letters uit de huisstijl (niet aan
 public/styles.css          de opmaak, gebouwd op die tokens
 docs/huisstijl-bron/       de originele huisstijl-bestanden (css, voorbeeldpagina, overzicht)
 tools/design-audit.js      meet afwijkingen van het designsysteem
+public/webdesign/          de landingspagina voor de webdesign-dienst (los pakket, eigen opmaak)
 public/script.js           zoeken, filters, opslaan, inhoudsopgave, ...
 public/admin/config.yml    instellingen van het CMS
 server/subscribe.mjs       het inschrijfpunt (/api/subscribe) + koppelingen in server/providers/
