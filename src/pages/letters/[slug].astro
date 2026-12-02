@@ -12,6 +12,7 @@ import {
   readLabel,
   readMinutes,
   slugify,
+  themeOf,
   thumbUrl,
   topicOf,
 } from "../../lib/letters";
@@ -63,6 +64,7 @@ const link = `<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"
   title={`${title} — Webjoy`}
   description={excerpt}
   active="letters"
+  activeCat={slugify(category)}
   bodyAttrs={{ "data-slug": letter.id, "data-read": readMinutes(letter) }}
   image={imagePath}
   ogType="article"
@@ -76,7 +78,7 @@ const link = `<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"
       <div class="container">
 
         <p class="crumbs">
-          <a href="/">Home</a> / <a href="/letters/">Letters</a> / <a href={`/letters/?cat=${slugify(category)}`}>{category}</a>
+          <a href="/">Home</a> / <a href="/letters/">Letters</a> / <a href={themeOf(category).url}>{category}</a>
         </p>
         <h1>{title}</h1>
         <div class="article-meta">

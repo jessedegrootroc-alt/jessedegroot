@@ -65,6 +65,25 @@ export function topicOf(category: string) {
   return { tone: pick.tone, face: FACE[pick.tone], smiley: `/assets/smileys-v2/smiley-v-${pick.smiley}.svg` };
 }
 
+/** Intro text for each theme page (/themes/<slug>/). Unknown categories get a generic intro. */
+const THEME_COPY: Record<string, { title: string; lead: string }> = {
+  entrepreneurship: { title: "Build something of your own.", lead: "Turn what you know into a one-person business: finding an idea, shipping it and getting paid for it, without a team or a pile of money." },
+  lifestyle: { title: "Design the days you want to live.", lead: "Work less, create more and organise your time, energy and surroundings around what actually matters to you." },
+  "mental mastery": { title: "Think clearer, focus deeper.", lead: "The mental models, habits and focus practices behind a calm, sharp mind." },
+  philosophy: { title: "Big questions, practical answers.", lead: "Old ideas on meaning, purpose and the good life, translated into things you can use this week." },
+  "self-improvement": { title: "Become a little better, every week.", lead: "Small, honest steps to build better habits, grow your skills and keep going when motivation fades." },
+};
+
+/** The page for one theme: its address, title and intro. */
+export function themeOf(category: string) {
+  const copy = THEME_COPY[category.trim().toLowerCase()];
+  return {
+    url: `/themes/${slugify(category)}/`,
+    title: copy?.title ?? `Letters about ${category.toLowerCase()}.`,
+    lead: copy?.lead ?? `Everything I’ve written about ${category.toLowerCase()}, newest first.`,
+  };
+}
+
 /** Lower-cased text used by the filter on the letters page. */
 export const searchText = (l: Letter) => `${l.data.category} ${l.data.title} ${l.data.excerpt}`.toLowerCase();
 

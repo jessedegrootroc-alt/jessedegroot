@@ -1,11 +1,14 @@
 ---
 import SubscribeForm from "../components/SubscribeForm.astro";
+import { categoriesOf, getLetters, slugify, themeOf, topicOf } from "../lib/letters";
 
 interface Props {
   title: string;
   description: string;
-  /** Which nav item is highlighted */
-  active?: "letters" | "courses" | "resources" | "about";
+  /** Which nav item is highlighted ("letters" = the overview) */
+  active?: "letters" | "theme" | "courses" | "resources" | "about";
+  /** The theme to highlight in the menu (slug), e.g. on a letter page */
+  activeCat?: string;
   noindex?: boolean;
   /** Extra attributes for <body>, e.g. data-slug on letter pages */
   bodyAttrs?: Record<string, string | number>;
@@ -18,19 +21,16 @@ interface Props {
   /** Extra Open Graph tags for articles */
   article?: { published?: Date; section?: string };
 }
-const { title, description, active, noindex = false, bodyAttrs = {}, popup = true, image, ogType = "website", article } = Astro.props;
+const { title, description, active, activeCat, noindex = false, bodyAttrs = {}, popup = true, image, ogType = "website", article } = Astro.props;
 
 // Link previews (WhatsApp, LinkedIn, iMessage, Slack, X …) need absolute URLs and a real PNG/JPG image.
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL(image ?? "/og/default.png", Astro.site).href;
 const ogTitle = title.replace(/\s+—\s+Webjoy$/, "");
 
-const nav = [
-  ["letters", "/letters/", "Letters"],
-  ["courses", "/courses/", "Courses"],
-  ["resources", "/resources/", "Resources"],
-  ["about", "/about/", "About"],
-] as const;
+// The menu is one link per theme, each to its own page (/themes/<slug>/).
+const letters = await getLetters();
+const themes = categoriesOf(letters).map(([name]) => ({ name, cat: slugify(name), url: themeOf(name).url, tone: topicOf(name).tone, face: topicOf(name).face }));
 
 const socials = [
   ["Instagram", "instagram"],
@@ -95,10 +95,8 @@ const socials = [
           ><img src="/assets/logo/webjoy-logo.svg" alt="Webjoy" width="124" height="36" /></a
         >
         <nav class="nav" aria-label="Main">
-          {nav.map(([key, href, label]) => (
-            <a href={href} aria-current={active === key ? "page" : undefined}>
-              {label}
-            </a>
+          {themes.map((t) => (
+            <a href={t.url} data-tone={t.tone} style={`--face:${t.face}`} aria-current={activeCat === t.cat ? "page" : undefined}><i class="nav__dot" aria-hidden="true"></i>{t.name}</a>
           ))}
         </nav>
         <button class="search" type="button" data-open-search aria-haspopup="dialog" aria-label="Search">

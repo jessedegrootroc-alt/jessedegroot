@@ -1,0 +1,78 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PostCard from "../../components/PostCard.astro";
+import SubscribeForm from "../../components/SubscribeForm.astro";
+import { categoriesOf, getLetters, slugify, themeOf, topicOf } from "../../lib/letters";
+
+// One real page per theme, built from the categories that letters use.
+export async function getStaticPaths() {
+  const letters = await getLetters();
+  return categoriesOf(letters).map(([name]) => ({
+    params: { theme: slugify(name) },
+    props: { name, letters: letters.filter((l) => l.data.category === name) },
+  }));
+}
+
+const { name, letters } = Astro.props;
+const topic = topicOf(name);
+const theme = themeOf(name);
+const others = categoriesOf(await getLetters()).filter(([n]) => n !== name);
+---
+
+<Layout
+  title={`${name} — Webjoy`}
+  description={theme.lead}
+  active="theme"
+  activeCat={slugify(name)}
+>
+  <section class="page-hero theme-hero" data-tone={topic.tone}>
+    <div class="zwever zwever--a zwever--1" aria-hidden="true"><img src={topic.smiley} alt="" width="112" height="112" /></div>
+    <div class="container">
+      <p class="hero__eyebrow">Theme</p>
+      <h1 data-words>{theme.title}</h1>
+      <p class="page-hero__lead">{theme.lead}</p>
+      <p class="theme-hero__count"><span class="tile__dot" aria-hidden="true"></span>{name} · {letters.length} letter{letters.length === 1 ? "" : "s"}</p>
+    </div>
+  </section>
+
+  <section class="section section--flush">
+    <div class="container">
+      <div class="cards" id="theme-letters">
+        {letters.map((l) => <PostCard letter={l} variant="list" />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint section--spaced">
+    <div class="container">
+      <header class="section__head section__head--row">
+        <div>
+          <p class="section__eyebrow">Keep exploring</p>
+          <h2 class="section__title">Other themes</h2>
+        </div>
+        <a class="link-arrow" href="/letters/">All letters</a>
+      </header>
+      <ul class="theme-list">
+        {others.map(([n, count]) => (
+          <li>
+            <a href={themeOf(n).url} data-tone={topicOf(n).tone} style={`--face:${topicOf(n).face}`}>
+              <span class="theme-list__name">{n}</span>
+              <span class="theme-list__count">{count} letter{count === 1 ? "" : "s"}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--spaced">
+    <div class="container">
+      <header class="section__head">
+        <p class="section__eyebrow">The letter</p>
+        <h2 class="section__title">Get a free letter every week</h2>
+        <p class="section__sub">Practical ideas on personal growth, clear thinking and a life you enjoy.</p>
+      </header>
+      <SubscribeForm id="email-theme" />
+    </div>
+  </section>
+</Layout>

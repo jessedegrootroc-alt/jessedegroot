@@ -59,6 +59,8 @@ alleen kleur, letter, vorm, knoppen, beweging en smileys zijn van de huisstijl. 
 
 De filterchips op het letters-overzicht hebben dezelfde pastel als de smiley van hun thema. Smileys 5, 6 en 7 (omgekeerd opgebouwd) worden niet gebruikt. `smiley-v-4` is de oranje en blijft voor de actie (knop en navigatie).
 
+**Het menu in de kop zijn de thema's, als echte pagina's.** Er zijn geen Courses/Resources/About-links meer in de kop: die toont alleen één link per thema (het overzicht /letters/ staat op de homepage en in "Other themes"). Elk thema heeft een eigen pagina op `/themes/<thema>/` (`src/pages/themes/[theme].astro`, gegenereerd uit de categorieën van de letters) met eigen kop en intro (`THEME_COPY` in `src/lib/letters.ts`), de letters van dat thema en een blok "Other themes". De menu-items zijn gewone tekstlinks (geen chips) met een stip in de themakleur; de huidige pagina (`aria-current="page"`) heeft een onderstreping in de themakleur, ook op de letters van dat thema. Tussen 901 en 1080px verdwijnen de stippen en draagt de onderstreping de kleur. Zoeken is een ronde knop met alleen een vergrootglas (⌘K of / opent het ook). Op ≤900px opent het menu als lijst met een stip in de themakleur. De filterchips blijven alleen op het letters-overzicht. Courses, Resources en About bestaan nog als pagina en zijn bereikbaar via de homepage-secties.
+
 **Smileys.** Altijd achter de tekst, `pointer-events: none`, `aria-hidden`. Zwevend in de kop van de homepage en het letters-overzicht (`.zwever`), half buiten beeld in de kunstvlakken van kaarten, één op 20% in het paneel.
 
 **Beweging.** Twee curves: `--veer` (alles wat verschijnt of verschuift) en `--draai` (alleen omklappen). Bediening 200–300ms, iets dat in beeld komt 600ms.

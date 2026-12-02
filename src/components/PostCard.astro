@@ -51,9 +51,6 @@ const attrs = {
     </article>
   ) : (
     <article class:list={[classes, "tile--post"]} {...attrs} style={`--face:${topic.face}`}>
-      <header class="tile__head">
-        <span class="tile__cat"><i class="tile__dot" aria-hidden="true" />{category}</span>
-      </header>
       <div class="tile__main">
         <p class="tile__read">{readLabel(letter)}</p>
         <h3 class="card__title tile__title">
